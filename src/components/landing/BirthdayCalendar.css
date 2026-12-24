@@ -1,0 +1,182 @@
+.birthday-calendar {
+  display: grid;
+  place-items: center;
+  min-height: 95svh;
+  padding-block: 8svh;
+  color: #734638;
+  font-family: 'Patrick Hand', cursive;
+}
+
+.birthday-collage {
+  container-type: inline-size;
+  position: relative;
+  width: min(46vw, 68svh, 560px);
+  margin-right: 6vw;
+}
+
+.birthday-photo {
+  position: absolute;
+  width: 49%;
+  left: -40%;
+  top: 26%;
+  padding: 2.2cqw;
+  background: #fffcf7;
+  box-shadow: 0 2px 5px #5f30271f, 0 8px 25px #50231826;
+  transform: rotate(-10deg);
+  text-align: center;
+  font: 5.5cqw/1.6 'Yellowtail', cursive;
+}
+
+.birthday-photo::before {
+  content: '';
+  position: absolute;
+  top: -3cqw;
+  width: 42%;
+  height: 7cqw;
+  left: 24%;
+  transform: rotate(4deg);
+  background: repeating-linear-gradient(45deg, #ffbdac 0 1cqw, #ffdcd1 1cqw 2cqw);
+  opacity: .85;
+}
+
+.birthday-photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+}
+
+.birthday-stack {
+  display: block;
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  border-radius: 6%;
+}
+
+.birthday-stack::before {
+  content: '';
+  position: absolute;
+  inset: 7% 4% 2%;
+  border-radius: 4%;
+  box-shadow: 0 5px 10px #73302245, 0 16px 35px #7035172e;
+}
+
+.calendar-paper {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.birthday-stack:focus-visible {
+  outline: 3px solid #f5a88d;
+  outline-offset: 5px;
+}
+
+.birthday-hint {
+  position: absolute;
+  top: 6%;
+  left: 104%;
+  white-space: nowrap;
+  font-size: max(21px, 7.8cqw);
+  line-height: 1;
+  transform: rotate(-8deg);
+}
+
+.birthday-hint svg {
+  width: 22cqw;
+  margin: 0 0 0 -4cqw;
+}
+
+.birthday-stack:not([aria-disabled="true"]):hover .birthday-hint {
+  color: #d7594a;
+}
+
+.birthday-surprise {
+  position: absolute;
+  top: 1%;
+  left: 103%;
+  width: 58%;
+  text-align: center;
+}
+
+.birthday-surprise span {
+  display: block;
+  font-size: 9.5cqw;
+  line-height: 1.1;
+  transform: rotate(-7deg);
+  white-space: nowrap;
+}
+
+.birthday-surprise img {
+  width: 82%;
+  margin: 5cqw auto 0;
+  filter: drop-shadow(0 5px 5px #582d201c);
+}
+
+.birthday-surprise button {
+  display: inline-flex;
+  gap: .4em;
+  align-items: center;
+  padding: 10px;
+  font-size: max(18px, 4.6cqw);
+  cursor: pointer;
+}
+
+.birthday-surprise button:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .birthday-collage {
+    width: min(88vw, 49svh);
+    aspect-ratio: 1 / 1.73;
+    margin-right: 0;
+  }
+
+  .birthday-photo {
+    display: none;
+  }
+
+  .birthday-hint {
+    top: 116cqw;
+    left: 31%;
+    font-size: 10cqw;
+  }
+
+  .birthday-hint svg {
+    position: absolute;
+    top: -12cqw;
+    left: -24cqw;
+    transform: rotate(108deg);
+  }
+
+  .birthday-surprise {
+    top: 106cqw;
+    left: 0;
+    width: 100%;
+    text-align: right;
+    padding-top: 16cqw;
+  }
+
+  .birthday-surprise span {
+    font-size: 9.5cqw;
+    margin-right: 2cqw;
+  }
+
+  .birthday-surprise img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: 42%;
+  }
+
+  .birthday-surprise button {
+    margin: 4cqw 15cqw 0 0;
+  }
+}

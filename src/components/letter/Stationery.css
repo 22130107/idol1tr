@@ -1,0 +1,140 @@
+.letter-stack {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  user-select: none;
+}
+
+.letter-sheet,
+.letter-stack > button {
+  position: absolute;
+  inset: 0;
+  transform: rotate(1.7deg);
+}
+
+.letter-stack > button {
+  z-index: 2;
+  cursor: pointer;
+  outline-offset: 5px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.letter-sheet {
+  --ink: #382e25;
+  --bronze: #966331;
+  --rim: clamp(10px, 2.8cqw, 15px);
+  z-index: 1;
+  background: linear-gradient(115deg, #fffef8, #fffaf0 65%, #faf2e3);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 1px #78572b1a,
+    0 1px 2px #57391729,
+    0 6px 14px #4d311419,
+    0 24px 44px -14px #42291333;
+}
+
+.letter-sheet[aria-hidden="true"] {
+  z-index: 0;
+  background-color: #f3e7cf;
+  background-blend-mode: multiply;
+  transform: translate(-3%, -1.5%) rotate(-3.2deg);
+}
+
+.letter-sheet::before,
+.letter-sheet::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.letter-sheet::before {
+  inset: 0;
+  background: url('./paper-grain.svg');
+  mix-blend-mode: multiply;
+  opacity: .13;
+}
+
+.letter-sheet::after {
+  inset: var(--rim);
+  border: 1px solid #b894608f;
+  outline: 1px solid #bd98584d;
+  outline-offset: 4px;
+  border-radius: 14px 2px;
+}
+
+.letter-writing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 8.5cqw 10.5cqw 10cqw;
+  color: var(--ink);
+  font: 400 clamp(16px, 3.95cqw, 20.5px)/1.55 'Crimson Pro', Georgia, serif;
+  letter-spacing: .002em;
+  overflow-wrap: anywhere;
+}
+
+.letter-crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  margin-bottom: 4cqw;
+  color: var(--bronze);
+}
+
+.letter-crest svg {
+  width: clamp(44px, 12cqw, 62px);
+}
+
+.letter-crest::before,
+.letter-crest::after {
+  content: "";
+  width: 16cqw;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #ad8246);
+}
+
+.letter-crest::after { transform: scaleX(-1); }
+
+.letter-writing p {
+  margin: 0 0 .85em;
+}
+
+.letter-writing .letter-greeting {
+  margin-bottom: .6em;
+  font-size: clamp(24px, 6.5cqw, 34px);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.letter-writing .letter-signature {
+  margin: auto 1cqw 0 auto;
+  padding-top: 3cqw;
+  transform: rotate(-6deg);
+  font: 400 clamp(34px, 9cqw, 47px)/1.15 'Yellowtail', cursive;
+  color: #754321;
+  letter-spacing: -.035em;
+}
+
+.letter-signature::after {
+  content: "";
+  display: block;
+  height: .22em;
+  border-top: 1.5px solid currentColor;
+  border-radius: 50%;
+  transform: translate(-.16em, .03em) skewX(-42deg);
+}
+
+@media (max-width: 620px) {
+  .letter-sheet[aria-hidden="true"] {
+    transform: translate(-1.5%, -1.5%) rotate(-2deg);
+  }
+}
+
+@container (max-width: 440px) {
+  .letter-writing {
+    padding-block: 32px 36px;
+    line-height: 1.38;
+  }
+}

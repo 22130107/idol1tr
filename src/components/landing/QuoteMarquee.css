@@ -1,0 +1,44 @@
+.quote-marquee {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 2.4vw, 46px);
+  padding-block: clamp(24px, 2vw, 40px);
+  font: 400 clamp(16px, 1.25vw, 24px)/1.4 Arial, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.quote-row {
+  overflow: hidden;
+  color: #292929;
+  border-block: 1px solid #dadada;
+  padding-block: clamp(17px, 1.4vw, 27px);
+}
+
+.quote-row-dark {
+  color: white;
+  background: #131313;
+  border-color: #131313;
+}
+
+.quote-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.quote-track span {
+  padding-inline: 0.6em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-marquee .quote-track {
+    animation: none;
+    width: auto;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .quote-track span[aria-hidden="true"] {
+    display: none;
+  }
+}

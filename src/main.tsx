@@ -1,64 +1,63 @@
-import { lazy, StrictMode, Suspense, useEffect } from 'react'
+import { lazy, StrictMode, Suspense, useLayoutEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router'
+import { BrowserRouter, Routes, Route, useLocation, useMatch } from 'react-router'
 import Lenis from 'lenis'
 import './index.css'
-import LandingPage from './pages/LandingPage.tsx'
-import CatQuizPage from './pages/CatQuizPage'
+import LandingWishesPage from './pages/LandingWishesPage'
 
-const LandingWishesPage = lazy(() => import('./pages/LandingWishesPage'))
-
-// Khởi tạo Lenis một lần duy nhất cho toàn app
-const lenis = new Lenis({
-  duration: 1.2,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  orientation: 'vertical',
-  gestureOrientation: 'vertical',
-  smoothWheel: true,
-  wheelMultiplier: 1,
-  touchMultiplier: 2,
-  infinite: false,
-});
-
-// Export lenis instance để có thể truy cập từ components khác
-(window as any).lenis = lenis;
-
-function raf(time: number) {
-  lenis.raf(time);
-  requestAnimationFrame(raf);
-}
-requestAnimationFrame(raf);
+const LandingPage = lazy(() => import('./pages/LandingPage'))
+const CatQuizPage = lazy(() => import('./pages/CatQuizPage'))
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
-  useEffect(() => {
-    if ((pathname === '/' || pathname === '/landing') && (hash === '#artist-profile' || hash === '#birthday' || hash === '#quiz-link')) {
+  const nativeScroll = !!useMatch('/landing/wishes');
+
+  useLayoutEffect(() => {
+    if (nativeScroll) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    const lenis = new Lenis({
+      autoRaf: true,
+      duration: 1.2,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      touchMultiplier: 2,
+    });
+
+    let frame = 0;
+    if ((pathname === '/' || pathname === '/landing') && ['#artist-profile', '#birthday', '#quiz-link'].includes(hash)) {
       // Let ScrollTrigger finish pinning the hero before measuring the target.
-      let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => {
           lenis.resize();
           lenis.scrollTo(hash, { immediate: true });
         });
       });
-      return () => cancelAnimationFrame(frame);
+    } else {
+      lenis.scrollTo(0, { immediate: true });
     }
-    // Dùng Lenis scrollTo để scroll mượt về top, không gây giựt
-    lenis.scrollTo(0, { immediate: true });
-  }, [pathname, hash]);
+    return () => {
+      cancelAnimationFrame(frame);
+      lenis.destroy();
+    };
+  }, [pathname, hash, nativeScroll]);
   return null;
 }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-      <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/landing" element={<LandingPage />} />
-        <Route path="/landing/quiz" element={<CatQuizPage />} />
-        <Route path="/landing/quiz/play" element={<CatQuizPage play />} />
-        <Route path="/landing/wishes" element={<Suspense><LandingWishesPage /></Suspense>} />
-      </Routes>
+      <Suspense>
+        <ScrollToTop />
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/landing" element={<LandingPage />} />
+          <Route path="/landing/quiz" element={<CatQuizPage />} />
+          <Route path="/landing/quiz/play" element={<CatQuizPage play />} />
+          <Route path="/landing/wishes" element={<LandingWishesPage />} />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   </StrictMode>,
 )

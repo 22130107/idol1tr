@@ -16,6 +16,7 @@ const quotes = [
 export default function LandingPage() {
   return (
     <main className="relative overflow-clip bg-white">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap" />
       <HeroSection />
       <LetterSection {...landingLetter} />
       <QuoteMarquee quotes={quotes} />

@@ -11,7 +11,7 @@ export default function QuizLink() {
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
-      prepareQuiz();
+      void import('../../pages/CatQuizPage').then(prepareQuiz);
     }, { rootMargin: '1400px 0px' });
     observer.observe(quizLink.current!);
     return () => observer.disconnect();

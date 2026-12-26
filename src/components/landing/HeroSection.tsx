@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { watchHeroPlayback } from './heroPlayback';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,7 +37,7 @@ const ORANGE_SIGNATURE_SVG = `
 </svg>
 `;
 
-export default function HeroSection() {
+export default function HeroSection({ expandOnScroll = false }: { expandOnScroll?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mediaFrameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -50,13 +51,50 @@ export default function HeroSection() {
       if (
         videoRef.current &&
         containerRef.current &&
-        mediaFrameRef.current &&
-        imageRef.current &&
-        signatureRef.current
+        mediaFrameRef.current
       ) {
         const container = containerRef.current;
         const media = mediaFrameRef.current;
         const video = videoRef.current;
+
+        gsap.set(media, {
+          xPercent: -50,
+          yPercent: -50,
+          scale: expandOnScroll ? 0.35 : 1,
+          borderRadius: expandOnScroll ? 28 : 0,
+          transformOrigin: 'center center',
+          force3D: true,
+        });
+        gsap.set(video, { opacity: 1 });
+        const playback = watchHeroPlayback(video);
+
+        const tl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: container,
+            start: 'top top',
+            end: expandOnScroll ? '+=150%' : '+=220%',
+            scrub: expandOnScroll ? 0.45 : 1,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        // The closing video grows from the same size that the opening video ends at.
+        tl.to(media, {
+          scale: expandOnScroll ? 1 : 0.35,
+          borderRadius: expandOnScroll ? 0 : '28px',
+          duration: 0.6,
+          ease: expandOnScroll ? 'sine.inOut' : 'power2.out',
+        });
+
+        if (expandOnScroll || !imageRef.current || !signatureRef.current) {
+          cleanup = playback.dispose;
+          return;
+        }
+
         const image = imageRef.current;
         const signature = signatureRef.current;
         const signatureSvg = signature.querySelector('svg');
@@ -71,15 +109,6 @@ export default function HeroSection() {
           return boxA.y - boxB.y;
         });
 
-        gsap.set(media, {
-          xPercent: -50,
-          yPercent: -50,
-          scale: 1,
-          borderRadius: 0,
-          transformOrigin: 'center center',
-          force3D: true,
-        });
-        gsap.set(video, { opacity: 1 });
         gsap.set(image, { opacity: 0 });
         gsap.set(signature, { opacity: 1, y: 10, transformOrigin: 'center center' });
 
@@ -131,30 +160,9 @@ export default function HeroSection() {
         });
         const totalElementsLength = elementLengths.reduce((sum, len) => sum + len, 0);
 
-        const tl = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: {
-            trigger: container,
-            start: 'top top',
-            end: '+=220%',
-            scrub: 1,
-            pin: true,
-            pinSpacing: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        // 0 -> 60%: shrink video to center while hero is sticky.
-        tl.to(media, {
-          scale: 0.35,
-          borderRadius: '28px',
-          duration: 0.6,
-          ease: 'power2.out',
-        });
-
         // 60 -> 80%: cross-fade to hero image, still in hero.
         tl.to(video, {
+          onUpdate: playback.update,
           opacity: 0,
           duration: 0.2,
         }, 0.6);
@@ -205,6 +213,7 @@ export default function HeroSection() {
         window.addEventListener('load', refreshTrigger);
 
         cleanup = () => {
+          playback.dispose();
           video.removeEventListener('loadedmetadata', refreshTrigger);
           image.removeEventListener('load', refreshTrigger);
           window.removeEventListener('load', refreshTrigger);
@@ -216,7 +225,7 @@ export default function HeroSection() {
       cleanup();
       ctx.revert();
     };
-  }, []);
+  }, [expandOnScroll]);
 
   return (
     <div className="relative h-screen w-full" ref={containerRef}>
@@ -230,36 +239,40 @@ export default function HeroSection() {
             {/* Hero Video - Starts Full Screen */}
             <video
               ref={videoRef}
-              autoPlay
               loop
               muted
               playsInline
               preload="metadata"
               className="absolute inset-0 w-full h-full object-cover z-20 pointer-events-none"
             >
+              <source src="/hero-video-mobile.mp4" media="(max-width: 768px), (max-height: 540px)" type="video/mp4" />
               <source src="/hero-video.mp4" type="video/mp4" />
             </video>
 
             {/* Hero image appears before leaving hero section */}
-            <img
-              ref={imageRef}
-              src="/hero-image.jpg"
-              alt="Hero Visual"
-              className="absolute inset-0 z-10 w-full h-full object-cover object-[50%_12%] md:object-[50%_18%] opacity-0 pointer-events-none"
-            />
+            {!expandOnScroll && (
+              <img
+                ref={imageRef}
+                src="/hero-image.jpg"
+                alt="Hero Visual"
+                className="absolute inset-0 z-10 w-full h-full object-cover object-[50%_12%] md:object-[50%_18%] opacity-0 pointer-events-none"
+              />
+            )}
           </div>
         </div>
 
         {/* Signature writing overlay - outside media frame so it can cross over text */}
-        <div className="absolute inset-0 z-50 pointer-events-none overflow-visible">
-          <div className="absolute left-[46%] top-[66%] w-[78vw] max-w-[980px] -translate-x-1/2 -translate-y-1/2 -rotate-[14deg]">
-            <div
-              ref={signatureRef}
-              className="w-full opacity-0"
-              dangerouslySetInnerHTML={{ __html: ORANGE_SIGNATURE_SVG }}
-            />
+        {!expandOnScroll && (
+          <div className="absolute inset-0 z-50 pointer-events-none overflow-visible">
+            <div className="absolute left-[46%] top-[66%] w-[78vw] max-w-[980px] -translate-x-1/2 -translate-y-1/2 -rotate-[14deg]">
+              <div
+                ref={signatureRef}
+                className="w-full opacity-0"
+                dangerouslySetInnerHTML={{ __html: ORANGE_SIGNATURE_SVG }}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

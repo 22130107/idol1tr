@@ -3,6 +3,16 @@
   color: #222;
 }
 
+.collage-more {
+  display: block;
+  margin: 16px auto;
+  color: var(--berry);
+  padding: 12px 20px;
+  text-align: center;
+}
+
+button.collage-more { cursor: pointer; text-decoration: underline; }
+
 .collage-grid {
   display: grid;
   grid-template-columns: repeat(100, 1fr);
@@ -109,12 +119,59 @@
   }
 }
 
+.collage-grid[data-layout="wishes"] figure {
+  grid-area: var(--desktop-area);
+  min-height: 0;
+}
+
+.collage-grid[data-layout="wishes"] figure:nth-child(n) figcaption {
+  inset: 100% auto auto 0;
+  padding-top: clamp(6px, .8cqw, 14px);
+}
+
+.collage-grid[data-layout="wishes"] figure:nth-child(odd) figcaption {
+  inset: 100% 0 auto auto;
+}
+
+.collage-grid[data-layout="wishes"] figure:nth-child(1)::before {
+  width: 64%;
+  inset: auto -35% -27% auto;
+}
+
+.collage-grid[data-layout="wishes"] figure:nth-child(4)::before {
+  width: 55%;
+  inset: -38% -30% auto auto;
+}
+
 @container (max-width: 760px) {
+  .collage-grid[data-layout="wishes"] {
+    padding-bottom: 12cqw;
+  }
+
+  .collage-grid[data-layout="wishes"] figure {
+    grid-area: var(--mobile-area);
+  }
+
+  .collage-grid[data-layout="wishes"] figure:nth-child(1)::before {
+    width: 48%;
+    inset: auto auto -25% -13%;
+  }
+
+  .collage-grid[data-layout="wishes"] figure:nth-child(4)::before {
+    width: 36%;
+    inset: -10% -22% auto auto;
+  }
+
+  .collage-grid[data-layout="wishes"] figure:nth-child(16)::before {
+    width: 48%;
+    inset: -15% -23% auto auto;
+  }
+
   .collage-grid figure:nth-child(1)::before { width: 62%; inset: -16% -53% auto auto; }
   .collage-grid figure:nth-child(4)::before { width: 39%; top: -35%; right: -6%; }
   .collage-grid figure:nth-child(16)::before { width: 53%; top: -35%; right: 77%; }
 
-  .collage-grid {
+  .collage-grid[data-layout="home"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: auto;
     align-items: start;
@@ -122,22 +179,22 @@
     padding: 8cqw 6cqw 14cqw;
   }
 
-  .collage-grid figure {
+  .collage-grid[data-layout="home"] figure {
     grid-area: auto !important;
     width: 82%;
   }
 
-  .collage-grid figure:nth-child(4n + 1),
-  .collage-grid figure:nth-child(4n) {
+  .collage-grid[data-layout="home"] figure:nth-child(4n + 1),
+  .collage-grid[data-layout="home"] figure:nth-child(4n) {
     width: 100%;
   }
 
-  .collage-grid figure:nth-child(even) {
+  .collage-grid[data-layout="home"] figure:nth-child(even) {
     margin-top: 14cqw;
     justify-self: end;
   }
 
-  .collage-grid figure:nth-child(4n + 3) {
+  .collage-grid[data-layout="home"] figure:nth-child(4n + 3) {
     justify-self: center;
   }
 

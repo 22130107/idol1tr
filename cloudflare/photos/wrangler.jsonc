@@ -1,0 +1,10 @@
+{
+  "name": "idol1tr-photos",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "r2_buckets": [
+    { "binding": "PHOTOS", "bucket_name": "idol1tr" }
+  ]
+}

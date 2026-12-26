@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useLocation } from 'react-router';
 import { ArrowDown, MailOpen, Star } from 'lucide-react';
 import '@fontsource/be-vietnam-pro/400.css';
@@ -6,20 +6,11 @@ import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/900.css';
 import { readWish, type BirthdayWish } from '../components/quiz/birthdayWish';
 import PhotoCollage from '../components/landing/PhotoCollage';
+import WishFinale from '../components/landing/WishFinale';
+import { demoWishes, previewWishes } from './landingWishes';
 import './LandingWishesPage.css';
 
-const examples: BirthdayWish[] = [
-  { name: 'Bông', message: 'Chúc Cam tuổi mới có thật nhiều sân khấu để hát hết mình. Tụi em sẽ ở dưới hát thật to cùng chị!' },
-  { name: 'Minh Anh', message: 'Có những hôm tan làm muộn, em nghe “Khi em lớn” suốt đường về. Cảm ơn chị đã ở bên em những ngày đó. Sinh nhật vui nha chị!' },
-  { name: 'Mèo Mun', message: 'Mong hôm nay Cam được ngủ nướng, ăn miếng bánh có nhiều dâu nhất và nhận thật nhiều cái ôm.' },
-  { name: 'Khoa', message: 'Tuổi mới cứ thử những điều chị thích nhé. Dù chị hát thể loại nào, em vẫn hóng bài mới lúc 0 giờ!' },
-  { name: 'Hạt Dẻ', message: 'Chúc chị Mỹ một năm có nhiều chuyến đi chơi đến mức phải mua thêm một cuốn album để dán ảnh.' },
-  { name: 'Linh Chi', message: 'Hẹn gặp lại chị ở hàng ghế đầu. Lần tới em nhất định sẽ mang theo tấm bảng cổ vũ tự tay em vẽ!' },
-  { name: 'Nắng', message: 'Mỗi lần nghe giọng Cam là em lại thấy lòng dịu đi một chút. Mong âm nhạc cũng luôn cho Cam cảm giác ấy.' },
-  { name: 'An', message: 'Chúc chị sinh nhật vui vẻ! Em với bạn thân quen nhau nhờ cùng mê nhạc chị, giờ tụi em đi xem chị hát cùng nhau rồi đó.' },
-  { name: 'Cá Nhỏ', message: 'Mong chị có những buổi sáng thật thảnh thơi, một ly cà phê vừa ý và cả ngày được làm điều mình thích.' },
-  { name: 'Tú', message: 'Đến năm 60 tuổi tụi mình vẫn hẹn nhau đi nghe Cam hát nha. Chúc mừng sinh nhật Orange!' },
-];
+const batchSize = 20;
 
 const messages = [
   'Mong lần tới khi đèn sân khấu bật lên, bạn được đứng cạnh người từng nghe chung một bên tai nghe với mình.',
@@ -39,7 +30,7 @@ function scatterNotes(count: number) {
   let previousSingle = false;
   for (let row = 1; positions.length < count; row++) {
     const remaining = count - positions.length;
-    const pair = remaining >= 2 && (remaining === 2 || previousSingle || Math.random() < .65);
+    const pair: boolean = remaining >= 2 && (remaining === 2 || previousSingle || Math.random() < .65);
     previousSingle = !pair;
     // Scatter the pair as a group so the gap stays small even for narrow notes.
     const leftWidth = pair ? randomInt(37, 45) : randomInt(42, 51);
@@ -61,14 +52,14 @@ function scatterNotes(count: number) {
   return positions;
 }
 
-export default function LandingWishesPage() {
-  const { state } = useLocation();
-  const [mine] = useState<BirthdayWish | null>(() => state?.wish ?? readWish());
-  const wishes = mine ? [mine, ...examples] : examples;
-  const [positions] = useState(() => scatterNotes(wishes.length));
+const WishBatch = memo(function WishBatch({ notes, mine, start }: {
+  notes: readonly BirthdayWish[];
+  mine: BirthdayWish | null;
+  start: number;
+}) {
+  const wishes = notes.slice(start, start + batchSize);
+  const positions = useMemo(() => scatterNotes(wishes.length), [wishes.length]);
   const list = useRef<HTMLOListElement>(null);
-  const [message, setMessage] = useState<string | null>(null);
-  const reply = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
     if (!list.current || !('IntersectionObserver' in window) ||
@@ -83,10 +74,10 @@ export default function LandingWishesPage() {
         [visible[i], visible[next]] = [visible[next], visible[i]];
         const note = visible[i].target as HTMLElement;
         observer.unobserve(note);
-        note.style.animationDelay = `${Math.min(i, 5) * 180}ms`;
+        note.style.animationDelay = `${Math.min(i * 55, 220)}ms`;
         note.classList.replace('wish-pending', 'wish-enter');
       }
-    });
+    }, { rootMargin: '0px 0px 80px' });
     notes.forEach(note => {
       note.classList.add('wish-pending');
       observer.observe(note);
@@ -95,7 +86,45 @@ export default function LandingWishesPage() {
       observer.disconnect();
       notes.forEach(note => note.classList.remove('wish-pending', 'wish-enter'));
     };
-  }, []);
+  }, [wishes.length]);
+
+  return (
+    <ol ref={list} start={start + 1} aria-labelledby="wall-title">
+      {wishes.map((wish, index) => (
+        <li key={index} style={positions[index]}>
+          <article className="wish-note">
+            <h2>{wish.name || 'Ẩn danh'}{wish === mine && <small>Lời chúc của bạn</small>}</h2>
+            <p>{wish.message}</p>
+          </article>
+        </li>
+      ))}
+    </ol>
+  );
+});
+
+export default function LandingWishesPage({ wishes = demoWishes }: { wishes?: readonly BirthdayWish[] }) {
+  const { state, search } = useLocation();
+  const preview = import.meta.env.DEV && new URLSearchParams(search).get('demo') === '100';
+  const [mine] = useState<BirthdayWish | null>(() => state?.wish ?? readWish());
+  const notes = useMemo(() => {
+    if (preview) return previewWishes();
+    return mine ? [mine, ...wishes] : wishes;
+  }, [preview, mine, wishes]);
+  const [limit, setLimit] = useState(batchSize);
+  const more = useRef<HTMLButtonElement>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const reply = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!more.current || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setLimit(limit + batchSize);
+    }, { rootMargin: '0px 0px 480px' });
+    observer.observe(more.current);
+    return () => observer.disconnect();
+  }, [limit, notes.length]);
 
   useEffect(() => {
     if (!reply.current) return;
@@ -107,19 +136,17 @@ export default function LandingWishesPage() {
   }, [message]);
 
   return (
-    <main className="wish-wall" lang="vi">
+    <main className="wish-wall" lang="vi" data-lenis-prevent>
       <h1 id="wall-title" className="sr-only">Tường lời chúc</h1>
-      <ol ref={list} aria-labelledby="wall-title">
-        {wishes.map((wish, index) => (
-          <li key={index} style={positions[index]}>
-            <article className="wish-note">
-              <h2>{wish.name || 'Ẩn danh'}{wish === mine && <small>Lời chúc của bạn</small>}</h2>
-              <p>{wish.message}</p>
-            </article>
-          </li>
-        ))}
-      </ol>
-      {message === null ? (
+      {Array.from({ length: Math.ceil(Math.min(limit, notes.length) / batchSize) }, (_, index) => {
+        const start = index * batchSize;
+        return <WishBatch key={start} start={start} mine={mine} notes={notes} />;
+      })}
+      {limit < notes.length ? (
+        <button ref={more} className="wish-receive" type="button" onClick={() => setLimit(limit + batchSize)}>
+          Xem thêm lời chúc <ArrowDown aria-hidden="true" />
+        </button>
+      ) : message === null ? (
         <button
           className="wish-receive"
           type="button"
@@ -139,7 +166,7 @@ export default function LandingWishesPage() {
             <p id="reply-text">{message}</p>
             <ArrowDown aria-hidden="true" />
           </section>
-          <PhotoCollage />
+          <PhotoCollage layout="wishes" afterGallery={<WishFinale />} />
         </>
       )}
     </main>

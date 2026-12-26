@@ -19,7 +19,7 @@ interface AlbumPage {
   next: string | null;
 }
 
-const worker = import.meta.env.VITE_PHOTO_WORKER_URL ?? 'https://idol1tr-photos.hyundate.workers.dev';
+const worker = import.meta.env.VITE_PHOTO_WORKER_URL?.trim();
 
 async function loadPage(album: Album, page: string, source: Source, signal: AbortSignal): Promise<AlbumPage | null> {
   if (source === 'r2') {

@@ -12,6 +12,19 @@ dist
 dist-ssr
 *.local
 
+# Only commit the blank environment template.
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.vercel/
+.wrangler/
+*.pem
+*.key
+*.p12
+*.pfx
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

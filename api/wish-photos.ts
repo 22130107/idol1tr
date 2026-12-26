@@ -47,7 +47,7 @@ function listPage(folder: string, token: string, apiKey: string) {
   if (token) query.set('pageToken', token);
   const headers = new Headers({ 'X-Goog-Api-Key': apiKey });
   if (key) headers.set('X-Goog-Drive-Resource-Keys', `${id}/${key}`);
-  const page = fetch(`${api}?${query}`, { headers, signal: AbortSignal.timeout(10000) })
+  const page = fetch(`${api}?${query}`, { headers, redirect: 'error', signal: AbortSignal.timeout(10000) })
     .then(async response => {
       if (!response.ok) throw new Error(`Drive list: ${response.status}`);
       const data = await response.json() as DrivePage;
@@ -106,7 +106,7 @@ async function convertPhoto(file: DriveFile, small: boolean, apiKey: string) {
     if (file.resourceKey) headers.set('X-Goog-Drive-Resource-Keys', `${file.id}/${file.resourceKey}`);
     try {
       const response = await fetch(`${api}/${encodeURIComponent(file.id)}?alt=media&supportsAllDrives=true`, {
-        headers, signal: AbortSignal.timeout(30000),
+        headers, redirect: 'error', signal: AbortSignal.timeout(30000),
       });
       return await toWebp(response, small);
     } catch (error) {
@@ -115,7 +115,11 @@ async function convertPhoto(file: DriveFile, small: boolean, apiKey: string) {
   }
   // Let Drive rasterize unsupported formats and unusually large uploads.
   if (!file.thumbnailLink) throw new Error('No Drive preview available');
-  return toWebp(await fetch(file.thumbnailLink, { signal: AbortSignal.timeout(10000) }), small);
+  const preview = new URL(file.thumbnailLink);
+  if (preview.protocol !== 'https:' || !preview.hostname.endsWith('.googleusercontent.com')) {
+    throw new Error('Invalid preview host');
+  }
+  return toWebp(await fetch(preview, { redirect: 'error', signal: AbortSignal.timeout(10000) }), small);
 }
 
 function cachedPhoto(file: DriveFile, small: boolean, apiKey: string) {
@@ -160,6 +164,7 @@ export async function handlePhotos(req: IncomingMessage, res: ServerResponse, en
     if (!folder) return res.writeHead(204).end();
     const token = params.get('page') ?? '';
     const id = params.get('image');
+    if (token.length > 2048 || (id !== null && !/^[\w-]{1,256}$/.test(id))) return res.writeHead(400).end();
     const { files, nextPageToken } = await listPage(folder, token, apiKey);
     if (!id) {
       res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=120');

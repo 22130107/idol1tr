@@ -18,115 +18,8 @@
 
 .wish-wall ::selection { background: var(--rose); color: var(--plum); }
 
-.wish-band::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: url('../components/letter/paper-grain.svg');
-  opacity: .1;
-  mix-blend-mode: overlay;
-}
-
 .wish-wall button:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; }
 .wish-wall .collage-preview button:focus-visible { outline-color: var(--rose); }
-
-.wish-poster {
-  position: relative;
-  width: min(100%, 1480px);
-  margin: auto;
-  height: clamp(350px, 35vw, 534px);
-  display: flex;
-  align-items: center;
-}
-
-.wish-wall h1 {
-  position: relative;
-  margin: 0 0 0 3%;
-  width: 57%;
-  transform: rotate(-4deg);
-}
-
-.wish-wall h1 img {
-  width: 100%;
-  height: auto;
-  display: block;
-  filter: url('../components/landing/ornaments/wish-inks.svg#title');
-}
-
-.wish-portrait {
-  --fade-start: 21%;
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 56%;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--plum);
-  mask-image: linear-gradient(90deg, transparent var(--fade-start), black 44%, black 86%, transparent),
-              linear-gradient(0deg, black 78%, transparent);
-  mask-composite: intersect;
-}
-
-.wish-portrait img, .wish-portrait::before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 20%;
-  filter: grayscale(1) contrast(1.18) brightness(1.08);
-}
-
-.wish-portrait::before {
-  content: '';
-  background: var(--rose) url('/10.jpg') center 20% / cover no-repeat;
-  background-blend-mode: luminosity;
-  transform: translateX(18%);
-  filter: contrast(1.1) brightness(1.15);
-  mask-image: linear-gradient(90deg, transparent 40%, black 58%);
-}
-
-.wish-portrait img {
-  mix-blend-mode: screen;
-  mask-image: linear-gradient(90deg, black 61%, transparent 77%);
-}
-
-.wish-portrait::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(#291a3544 .6px, transparent 1px) 0 0 / 3px 3px;
-  mask-image: radial-gradient(ellipse at 54% 31%, transparent 6%, black 45%);
-  mix-blend-mode: multiply;
-}
-
-.wish-band {
-  position: relative;
-  background: var(--plum);
-  color: white;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding: 15px var(--margin);
-}
-
-.wish-band h2 {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-transform: uppercase;
-  margin: 0;
-  color: inherit;
-  font: 900 clamp(18px, 1.7vw, 26px)/1.25 'Be Vietnam Pro', sans-serif;
-  letter-spacing: -.045em;
-}
-
-.wish-band h2 span, .wish-band svg { color: var(--rose); }
-.wish-band h2 span { font: 600 14px/1 monospace; letter-spacing: -.04em; }
-.wish-band svg { stroke-width: 2.6; }
-.wish-band .wish-wave { color: var(--rose); }
 
 .wish-wave {
   flex: 1;
@@ -156,7 +49,8 @@
   overflow-wrap: anywhere;
 }
 
-.wish-note h3 {
+.wish-note h2 {
+  font-family: inherit;
   color: var(--berry);
   display: flex;
   flex-wrap: wrap;
@@ -231,23 +125,12 @@
 .wish-wall .collage-preview button:hover { color: var(--rose); }
 
 @media (max-width: 800px) {
-  .wish-poster { height: 46vw; }
-  .wish-portrait { width: 62%; --fade-start: 30%; }
   .wish-wall ol { width: 86%; }
   .wish-wall li { width: min(85%, 480px); }
   .wish-wall li + li { margin-top: 32px; }
 }
 
 @media (max-width: 600px) {
-  .wish-poster { height: 96vw; align-items: end; }
-  .wish-portrait { width: 100%; mask-image: linear-gradient(0deg, transparent 32%, black 56%, black 90%, transparent); }
-  .wish-portrait img { object-position: center 10%; }
-  .wish-portrait::before { background-position: center 10%; }
-  .wish-wall h1 { width: 90%; margin: 0 auto 5vw; }
-  .wish-band { gap: 12px; padding-block: 12px; }
-  .wish-band h2 { font-size: 16px; gap: 8px; }
-  .wish-band h2 span { font-size: 12px; }
-  .wish-band svg { width: 18px; height: 18px; }
   .wish-wall ol { width: 90%; margin-block: 36px; }
   .wish-wall li { width: 94%; }
   .wish-note { padding: 18px; }

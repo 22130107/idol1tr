@@ -6,7 +6,6 @@ import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/900.css';
 import { readWish, type BirthdayWish } from '../components/quiz/birthdayWish';
 import PhotoCollage from '../components/landing/PhotoCollage';
-import title from '../components/landing/wishes-title.webp';
 import './LandingWishesPage.css';
 
 const examples: BirthdayWish[] = [
@@ -48,24 +47,12 @@ export default function LandingWishesPage() {
 
   return (
     <main className="wish-wall" lang="vi">
-      <header className="wish-cover">
-        <div className="wish-poster">
-          <div className="wish-portrait" aria-hidden="true">
-            <img src="/10.jpg" alt="" />
-          </div>
-          <h1><img src={title} alt="Chúc mừng sinh nhật Orange!" width="1983" height="793" /></h1>
-        </div>
-      </header>
-      <div className="wish-band">
-        <h2 id="wall-title"><Star fill="currentColor" aria-hidden="true" /> Tường lời chúc <span>({wishes.length})</span></h2>
-        <span className="wish-wave" aria-hidden="true" />
-        <ArrowDown aria-hidden="true" />
-      </div>
+      <h1 id="wall-title" className="sr-only">Tường lời chúc</h1>
       <ol aria-labelledby="wall-title">
         {wishes.map((wish, index) => (
           <li key={index}>
             <article className="wish-note">
-              <h3>{wish.name || 'Ẩn danh'}{wish === mine && <small>Lời chúc của bạn</small>}</h3>
+              <h2>{wish.name || 'Ẩn danh'}{wish === mine && <small>Lời chúc của bạn</small>}</h2>
               <p>{wish.message}</p>
             </article>
           </li>

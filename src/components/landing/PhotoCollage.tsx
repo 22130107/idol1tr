@@ -57,7 +57,7 @@ export default function PhotoCollage() {
                 preview.current?.showModal();
               }}
             >
-              <img src={src} alt={alt} loading="lazy" decoding="async" />
+              <img src={`/thumbs${src.replace('.jpg', '.webp')}`} alt={alt} loading="lazy" decoding="async" />
             </button>
             {caption && <figcaption>{caption}</figcaption>}
           </figure>

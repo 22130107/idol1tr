@@ -5,6 +5,14 @@
   user-select: none;
 }
 
+.letter-divider {
+  width: 148px;
+  aspect-ratio: 5;
+  margin: 4px auto 0;
+  background: currentColor;
+  mask: var(--ink-divider);
+}
+
 .letter-sheet,
 .letter-stack > button {
   position: absolute;
@@ -20,22 +28,21 @@
 }
 
 .letter-sheet {
-  --ink: #382e25;
-  --bronze: #966331;
+  --ink: #161616;
   --rim: clamp(10px, 2.8cqw, 15px);
   z-index: 1;
-  background: linear-gradient(115deg, #fffef8, #fffaf0 65%, #faf2e3);
+  background: linear-gradient(115deg, #fff, #fff 65%, #f7f7f7);
   border-radius: 2px;
   box-shadow:
-    inset 0 0 0 1px #78572b1a,
-    0 1px 2px #57391729,
-    0 6px 14px #4d311419,
-    0 24px 44px -14px #42291333;
+    inset 0 0 0 1px #0000001a,
+    0 1px 2px #00000029,
+    0 6px 14px #00000019,
+    0 24px 44px -14px #00000030;
 }
 
 .letter-sheet[aria-hidden="true"] {
   z-index: 0;
-  background-color: #f3e7cf;
+  background-color: #ededed;
   background-blend-mode: multiply;
   transform: translate(-3%, -1.5%) rotate(-3.2deg);
 }
@@ -56,8 +63,8 @@
 
 .letter-sheet::after {
   inset: var(--rim);
-  border: 1px solid #b894608f;
-  outline: 1px solid #bd98584d;
+  border: 1px solid #00000066;
+  outline: 1px solid #00000033;
   outline-offset: 4px;
   border-radius: 14px 2px;
 }
@@ -73,13 +80,40 @@
   overflow-wrap: anywhere;
 }
 
+/* Keep the original flourishes stationary while the sheets turn. */
+.letter-stack::before,
+.letter-stack::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: min(22vw, (100vw - 590px) / 2, 300px);
+  aspect-ratio: 1199 / 1726;
+  pointer-events: none;
+  background: url('../landing/ornaments/scroll.webp') center / contain no-repeat;
+  filter: url('../landing/ornaments/ink-alpha.svg#ink');
+}
+
+.letter-stack::before { right: 106%; top: -16%; }
+.letter-stack::after { left: 104%; bottom: -6%; transform: rotate(180deg); }
+
+@media (max-width: 820px) {
+  .letter-stack::before,
+  .letter-stack::after {
+    width: min(16vw, 105px);
+    top: -186px;
+    bottom: auto;
+    background-image: url('../landing/ornaments/flourish.webp');
+  }
+  .letter-stack::before { left: -3%; right: auto; transform: scaleX(-1); }
+  .letter-stack::after { left: auto; right: -3%; transform: none; }
+}
+
 .letter-crest {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 3cqw;
   margin-bottom: 4cqw;
-  color: var(--bronze);
 }
 
 .letter-crest svg {
@@ -91,7 +125,7 @@
   content: "";
   width: 16cqw;
   height: 1px;
-  background: linear-gradient(to right, transparent, #ad8246);
+  background: linear-gradient(to right, transparent, currentColor);
 }
 
 .letter-crest::after { transform: scaleX(-1); }
@@ -113,7 +147,7 @@
   padding-top: 3cqw;
   transform: rotate(-6deg);
   font: 400 clamp(34px, 9cqw, 47px)/1.15 'Yellowtail', cursive;
-  color: #754321;
+  color: #000;
   letter-spacing: -.035em;
 }
 

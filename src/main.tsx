@@ -4,8 +4,8 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router'
 import Lenis from 'lenis'
 import './index.css'
 import LandingPage from './pages/LandingPage.tsx'
+import CatQuizPage from './pages/CatQuizPage'
 
-const CatQuizPage = lazy(() => import('./pages/CatQuizPage'))
 const LandingWishesPage = lazy(() => import('./pages/LandingWishesPage'))
 
 // Khởi tạo Lenis một lần duy nhất cho toàn app
@@ -55,8 +55,8 @@ createRoot(document.getElementById('root')!).render(
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/landing" element={<LandingPage />} />
-        <Route path="/landing/quiz" element={<Suspense><CatQuizPage /></Suspense>} />
-        <Route path="/landing/quiz/play" element={<Suspense><CatQuizPage play /></Suspense>} />
+        <Route path="/landing/quiz" element={<CatQuizPage />} />
+        <Route path="/landing/quiz/play" element={<CatQuizPage play />} />
         <Route path="/landing/wishes" element={<Suspense><LandingWishesPage /></Suspense>} />
       </Routes>
     </BrowserRouter>

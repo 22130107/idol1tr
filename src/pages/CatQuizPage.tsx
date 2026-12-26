@@ -1,26 +1,16 @@
+import '../components/landing/ornaments/ink.css';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { ArrowRight, Check, Download, X } from 'lucide-react';
 import '@fontsource/fredoka/latin-700.css';
 import '@fontsource/be-vietnam-pro/600.css';
 import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource/crimson-pro/500-italic.css';
 import CatCard from '../components/quiz/CatCard';
 import { closingQuestion, getCat, questions, type Cat } from '../components/quiz/catQuiz';
 import { saveWish } from '../components/quiz/birthdayWish';
+import { deckPhotos } from '../components/quiz/deckPhotos';
 import './CatQuizPage.css';
-
-const deckPhotos = [
-  [22, 'Orange giữa những ánh đèn sân khấu'],
-  [8, 'Orange trong khung ảnh hồng'],
-  [1, 'Orange ở hậu trường'],
-  [3, 'Orange trong bộ ảnh thời trang'],
-  [17, 'Orange kỷ niệm một triệu người nghe'],
-  [10, 'Orange trong trang phục biểu diễn'],
-  [7, 'Orange với ly nước và đồ ăn'],
-  [6, 'Orange trước gương trang điểm'],
-  [9, 'Orange giơ tay chữ V'],
-  [2, 'Chân dung Orange trên nền tranh'],
-] as const;
 
 function PhotoDeck({ photos = deckPhotos }: { photos?: ReadonlyArray<typeof deckPhotos[number]> }) {
   const [active, setActive] = useState<number | null>(null);
@@ -41,7 +31,7 @@ function PhotoDeck({ photos = deckPhotos }: { photos?: ReadonlyArray<typeof deck
               if (event.pointerType === 'mouse') setActive(null);
             }}
           >
-            <span><img src={`/${id}.jpg`} alt={description} draggable={false} /></span>
+            <span><img src={`/thumbs/${id}.webp`} decoding="async" alt={description} draggable={false} /></span>
           </button>
         );
       })}
@@ -101,7 +91,7 @@ function WishQuestion({ card }: { card: number }) {
   const [name, setName] = useState('');
 
   return (
-    <form className="meow-wish" onSubmit={event => {
+    <form className="meow-wish" aria-labelledby="wish-title" onSubmit={event => {
       event.preventDefault();
       if (!message.trim()) return;
       const wish = { message: message.trim(), name: name.trim(), card };
@@ -109,7 +99,7 @@ function WishQuestion({ card }: { card: number }) {
       navigate('/landing/wishes', { state: { wish } });
     }}>
       <label htmlFor="birthday-message">Bạn muốn chúc Orange điều gì trong ngày sinh nhật?</label>
-      <textarea id="birthday-message" placeholder="Orange ơi, ..." required maxLength={400}
+      <textarea id="birthday-message" placeholder="Orange ơi, …" required maxLength={400}
         data-lenis-prevent value={message} onChange={event => setMessage(event.target.value)} />
       <span>{message.length}/400</span>
       <input aria-label="Tên hoặc biệt danh" placeholder="Ký tên hoặc để trống" maxLength={40}
@@ -163,7 +153,10 @@ function QuizPlay() {
             <button type="button" onClick={() => { setAnswers([]); goTo(0); }}>Làm lại</button>
           </div>
         </div>
-        <WishQuestion card={result.card} />
+        <div className="meow-invitation">
+          <h2 id="wish-title">Gửi Orange</h2>
+          <WishQuestion card={result.card} />
+        </div>
       </div>
     );
   }

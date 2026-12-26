@@ -52,10 +52,34 @@
 .meow-tags span + span { background: #f17fad; }
 
 .meow-logo {
+  position: relative;
   margin: 2em 0 1.6em;
   font: inherit;
   color: inherit;
   letter-spacing: -.02em;
+}
+
+.meow-logo::before,
+.meow-logo::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  top: -.6em;
+  background: #b74478;
+}
+
+.meow-logo::before {
+  left: .5em;
+  width: 4.6em;
+  aspect-ratio: 5 / 6;
+  mask: var(--ink-stars);
+}
+
+.meow-logo::after {
+  right: -1.2em;
+  width: 6.9em;
+  aspect-ratio: 1;
+  mask: var(--ink-butterfly);
 }
 
 .meow-logo span {
@@ -95,7 +119,7 @@
   --step: 5.9deg;
 }
 
-.meow-deck img, .meow-gift {
+.meow-deck img {
   overflow: hidden;
   border: .27em solid white;
   border-radius: .45em;
@@ -172,111 +196,191 @@
 
 .meow-action:hover, .meow-action:focus-visible { background: #612f55; }
 
+.meow-page:has(.meow-result) {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 48px 0 32px;
+  color: #371f33;
+}
+
+.meow-page:has(.meow-result) .meow-close {
+  background: #fbf1f4;
+}
+
 .meow-result {
-  width: min(1050px, 90vw);
-  padding: 76px 0 56px;
+  width: min(92%, 1060px, max(790px, 134svh));
   display: grid;
-  grid-template-columns: 1fr 1.12fr;
-  gap: clamp(32px, 6vw, 84px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  gap: 7%;
   align-items: center;
+  text-align: center;
 }
 
 .meow-play {
   display: grid;
   justify-items: center;
-  gap: 24px;
-  text-align: center;
+  gap: clamp(16px, 2.8svh, 30px);
   font-size: clamp(16px, 1.4vw, 20px);
+  text-wrap: balance;
 }
 
 .meow-play h1 {
   margin: 0;
-  font: inherit;
-  font-size: clamp(24px, 2.4vw, 38px);
-  line-height: 1.28;
-  color: inherit;
+  font: 700 clamp(23px, 2.45vw, 36px)/1.24 'Be Vietnam Pro', sans-serif;
   letter-spacing: -.04em;
-  text-wrap: balance;
+  color: inherit;
   outline: none;
 }
 
 .meow-gift {
-  width: min(48vw, 26svh, 240px);
+  width: min(45%, 28svh, 222px);
   transform: rotate(-4deg);
+  background: white;
+  padding: 5px;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px #40213030;
 }
+
+.meow-gift svg { display: block; width: 100%; border-radius: 3px; }
 
 .meow-result-tools {
   display: flex;
   gap: 24px;
   font-size: 15px;
-  color: #874726;
+  color: #7a1930;
 }
 
-.meow-result-tools button:hover {
-  text-decoration: underline;
+.meow-result-tools button { min-height: 44px; }
+.meow-result-tools button:is(:hover, :focus-visible) { text-decoration: underline; }
+
+.meow-invitation {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: url('../components/quiz/pink-lace.webp') center / contain no-repeat;
+  box-shadow: 0 8px 28px #70253f1a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font: 400 20px/1.25 'Crimson Pro', Georgia, serif;
+  letter-spacing: 0;
+  color: #722e48;
+}
+
+.meow-invitation h2 {
+  margin: 0 0 3cqw;
+  color: #a02852;
+  font: italic 500 8.6cqw/1.05 'Crimson Pro', Georgia, serif;
+  letter-spacing: -.025em;
+}
+
+.meow-invitation h2::after {
+  content: '';
+  display: block;
+  width: 23cqw;
+  aspect-ratio: 5;
+  background: currentColor;
+  mask: var(--ink-divider);
+  margin: 1.5cqw auto 0;
 }
 
 .meow-wish {
-  position: relative;
+  --rule: #d9a8b8;
   display: grid;
-  gap: 18px;
-  padding: clamp(26px, 3.5vw, 54px) clamp(18px, 3vw, 42px) 32px;
-  background: #fff8ee;
-  box-shadow: 0 8px 28px #6c38121a;
-  border: 1px solid #f6e3d5;
-  color: #683c2e;
-}
-
-.meow-wish::before {
-  content: '';
-  position: absolute;
-  left: 35%;
-  top: -12px;
-  width: 30%;
-  height: 26px;
-  background: repeating-linear-gradient(45deg, #ffb398ba 0 6px, #ffd0bdbf 6px 12px);
-  transform: rotate(-4deg);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: 56%;
 }
 
 .meow-wish label {
-  font-size: clamp(21px, 2vw, 28px);
-  line-height: 1.32;
-  font-weight: 700;
+  font-size: max(16px, 4.25cqw);
+  line-height: 1.22;
   text-wrap: balance;
+  margin-bottom: 3cqw;
 }
 
 .meow-wish :is(textarea, input) {
+  color: #71233b;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   width: 100%;
   min-width: 0;
-  color: inherit;
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid #ecd5c5;
-  background: white;
-  font: 400 22px/1.4 'Patrick Hand', cursive;
-  outline-color: #bf6636;
+  text-align: center;
+  font: italic 500 max(16px, 3.9cqw)/1.35 'Crimson Pro', Georgia, serif;
+  outline: none;
+  caret-color: #aa214c;
+}
+
+.meow-wish :is(textarea, input)::placeholder {
+  color: #774854;
+  opacity: 1;
 }
 
 .meow-wish textarea {
-  resize: vertical;
-  min-height: 140px;
+  --line: max(22px, 7cqw);
+  height: calc(3 * var(--line));
+  line-height: var(--line);
+  padding: 0 1cqw;
+  resize: none;
+  background: linear-gradient(transparent calc(100% - 1px), var(--rule) 0) 0 0 / 100% var(--line) local;
+  scrollbar-width: thin;
+  scrollbar-color: #ecc1c9 transparent;
+  box-shadow: inset 0 -1px var(--rule);
 }
 
 .meow-wish span {
-  text-align: right;
-  margin-top: -13px;
-  font-size: 13px;
+  justify-self: end;
+  margin: .6cqw 0;
+  color: #90495c;
+  font-size: max(12px, 2.9cqw);
+  font-variant-numeric: tabular-nums;
+}
+
+.meow-wish input {
+  height: max(32px, 9cqw);
+  box-shadow: inset 0 -1px var(--rule);
+}
+
+.meow-wish :is(textarea, input):focus {
+  box-shadow: inset 0 -2px #b34465;
 }
 
 .meow-wish .meow-action {
-  padding: 14px 10px;
-  font-size: 16px;
+  min-height: max(40px, 10cqw);
+  margin-top: 5cqw;
+  padding: 1.1cqw 3cqw;
+  font-size: max(16px, 4cqw);
+  background: #a02852;
+  border: 1px solid transparent;
+}
+
+.meow-wish .meow-action:is(:hover, :focus-visible) {
+  background: #78193b;
 }
 
 .meow-wish .meow-action:disabled {
-  background: #eaded5;
-  color: #806455;
+  background: #fbebef;
+  border-color: #dfafbd;
+  color: #843450;
   cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .meow-page:has(.meow-result) { padding-top: 64px; }
+  .meow-result { width: min(94%, 500px); grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .meow-play { padding: 0 5vw; gap: 12px; }
+  .meow-gift { width: min(38vw, 168px); }
+}
+
+@container (max-width: 360px) {
+  .meow-wish { width: 59%; }
+  .meow-wish .meow-action { padding-inline: 2cqw; margin-top: 3cqw; }
+}
+
+@container (max-width: 315px) {
+  .meow-invitation h2::after { display: none; }
+  .meow-wish .meow-action { font-size: 15px; gap: 4px; }
 }
 
 .meow-page:has(.meow-form) {
@@ -315,6 +419,18 @@
   box-shadow: 0 12px 42px -14px #57301021;
   border-radius: 3.4cqw;
   padding: 4.25cqw 4cqw 4cqw;
+}
+
+.meow-question::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  right: 4%;
+  bottom: 97%;
+  width: clamp(32px, 6cqw, 72px);
+  aspect-ratio: 5 / 6;
+  mask: var(--ink-stars);
+  background: #d06b43;
 }
 
 .meow-question h1 {
@@ -474,12 +590,6 @@
   .meow-prev { right: auto; left: 0; }
   .meow-next { left: auto; right: 0; }
   .meow-form .meow-action { margin: 25px auto; padding-inline: 1.5em; }
-}
-
-@media (max-width: 800px) {
-  .meow-result { grid-template-columns: 100%; width: min(510px, 90vw); gap: 42px; }
-  .meow-play { gap: 16px; }
-  .meow-gift { width: min(30vw, 150px); }
 }
 
 @media (max-width: 680px) and (orientation: portrait) {

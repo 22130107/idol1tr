@@ -68,11 +68,7 @@ export default function LetterSection({ front, back }: LetterSectionProps) {
         <div className="text-center mb-12" style={{ color: '#161616' }}>
           <p style={{ opacity: .7, textTransform: 'uppercase', letterSpacing: '0.35em', fontSize: 11, marginBottom: 10 }}>a letter from</p>
           <h1 style={{ color: 'inherit', textTransform: 'uppercase', fontSize: 52, letterSpacing: '-0.02em', fontVariationSettings: '"wdth" 93, "wght" 700' }}>Orange</h1>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 14 }}>
-            <div className="w-[40px] h-px bg-current opacity-40" />
-            <div className="size-[4px] rounded-full bg-current opacity-60" />
-            <div className="w-[40px] h-px bg-current opacity-40" />
-          </div>
+          <div className="letter-divider" aria-hidden="true" />
         </div>
 
         <FlipCard

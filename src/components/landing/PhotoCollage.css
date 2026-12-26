@@ -12,8 +12,46 @@
 
 .collage-grid figure {
   position: relative;
+  isolation: isolate;
   width: 100%;
   min-width: 0;
+}
+
+/* Keep each print attached to its photograph through the layout change. */
+.collage-grid figure:is(:nth-child(1), :nth-child(4), :nth-child(16))::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  background: center / contain no-repeat;
+}
+
+.collage-grid figure:nth-child(1)::before {
+  width: 110%;
+  aspect-ratio: 1;
+  right: -51%;
+  bottom: -43%;
+  background-image: url('./ornaments/lily.webp');
+  filter: url('./ornaments/ink-alpha.svg#ink');
+  transform: rotate(-14deg);
+}
+
+.collage-grid figure:nth-child(4)::before {
+  width: 76%;
+  aspect-ratio: 600 / 948;
+  top: -81%;
+  right: -22%;
+  background-image: url('./ornaments/butterfly.webp');
+  filter: url('./ornaments/ink-alpha.svg#ink');
+}
+
+.collage-grid figure:nth-child(16)::before {
+  width: 88%;
+  aspect-ratio: 4 / 5;
+  top: -26%;
+  right: 85%;
+  background-image: url('./ornaments/star-trail.webp');
+  filter: url('./ornaments/ink-alpha.svg#ink');
 }
 
 .collage-grid button {
@@ -72,6 +110,10 @@
 }
 
 @container (max-width: 760px) {
+  .collage-grid figure:nth-child(1)::before { width: 62%; inset: -16% -53% auto auto; }
+  .collage-grid figure:nth-child(4)::before { width: 39%; top: -35%; right: -6%; }
+  .collage-grid figure:nth-child(16)::before { width: 53%; top: -35%; right: 77%; }
+
   .collage-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: auto;

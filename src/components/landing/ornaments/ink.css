@@ -1,0 +1,40 @@
+/* Shared crops of the transparent ornament sheet. */
+:root {
+  --orange-ink: url('./botanical-ink.webp');
+  --ink-butterfly: var(--orange-ink) right top / 200% 200% no-repeat;
+  --ink-stars: var(--orange-ink) 16% 90% / 369% auto no-repeat;
+  --ink-divider: var(--orange-ink) right 89% / 200% auto no-repeat;
+}
+
+/* Both calligraphy samples share a transparent sheet. Keep real text for
+   accessibility, forced colours and browsers without CSS masks. */
+.ink-label {
+  display: block;
+  white-space: nowrap;
+  font: italic 600 clamp(18px, 4vw, 48px)/1.3 'Crimson Pro', Georgia, serif;
+}
+
+.ink-arrow {
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+@supports (mask-image: url('')) {
+  @media (forced-colors: none) {
+    .ink-label {
+      position: relative;
+      aspect-ratio: 4;
+      font-size: 0;
+      filter: drop-shadow(0 0 .35px currentColor);
+    }
+
+    .ink-label::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: currentColor;
+      mask: url('./lettering.webp') center var(--ink-row, top) / 100% 200% no-repeat;
+    }
+  }
+}

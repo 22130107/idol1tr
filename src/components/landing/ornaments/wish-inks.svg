@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Recolour the original white lettering and red brush strokes separately. -->
+  <filter id="title" color-interpolation-filters="sRGB">
+    <feColorMatrix values=".78 -.78 0 0 .161
+                           .10 -.10 0 0 .102
+                           .30 -.30 0 0 .208
+                           0 0 0 1 0"/>
+  </filter>
+</svg>

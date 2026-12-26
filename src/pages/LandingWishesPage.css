@@ -1,169 +1,255 @@
 .wish-wall {
-  background: white;
+  --plum: #291a35;
+  --berry: #a52559;
+  --rose: #ff95bb;
+  --blush: #fff3f7;
+  --body-ink: #403747;
+  --margin: max(5vw, (100% - 1320px) / 2);
   min-height: 100svh;
   overflow: clip;
-  padding: 24px 0 64px;
-  color: #643829;
+  padding-bottom: 72px;
+  background: #fff;
+  color: var(--plum);
+  color-scheme: light;
   font: 600 15px/1.45 'Be Vietnam Pro', sans-serif;
+  letter-spacing: 0;
   text-align: center;
 }
 
-.wish-wall nav {
-  display: flex;
-  justify-content: space-between;
-  margin: auto;
-  width: min(92%, 1180px);
-}
+.wish-wall ::selection { background: var(--rose); color: var(--plum); }
 
-.wish-wall a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-}
-
-.wish-wall a:hover { text-decoration: underline; }
-
-.wish-wall header {
-  margin: 20px auto clamp(50px, 6vw, 88px);
-  transform: rotate(-3deg);
-}
-
-.wish-wall h1 {
-  color: inherit;
-  margin: 0;
-  font: 400 clamp(26px, 3vw, 39px)/1.15 'Patrick Hand', cursive;
-  letter-spacing: 0;
-}
-
-.wish-wall h1 span {
-  display: block;
-  color: #ed714a;
-  font: 400 clamp(74px, 9vw, 118px)/1 'Yellowtail', cursive;
-  letter-spacing: -.045em;
-}
-
-.wish-wall header svg {
-  color: #f38c70;
-  width: clamp(180px, 24vw, 320px);
-  margin: -4px auto 0;
-}
-
-.wish-wall ol {
-  margin: auto;
-  width: min(88%, 990px);
-  list-style: none;
-  padding: 0;
-  text-align: left;
-}
-
-.wish-wall li {
-  position: relative;
-  --paper: #fff4df;
-  --tape: #f9a384;
-}
-
-.wish-wall li:nth-child(4n + 2) { --paper: #ffedf1; --tape: #eb88a4; }
-.wish-wall li:nth-child(4n + 3) { --paper: #eef6e7; --tape: #9cc398; }
-.wish-wall li:nth-child(4n) { --paper: #f1edff; --tape: #bba1e4; }
-.wish-wall li + li { margin-top: -44px; }
-
-.wish-thread {
-  position: absolute;
-  width: 20%;
-  left: 40%;
-  bottom: 30px;
-  height: 130px;
-}
-
-.wish-wall li:nth-child(even) .wish-thread { transform: scaleX(-1); }
-
-.wish-note {
-  width: 44%;
-  position: relative;
-  background: var(--paper);
-  padding: 34px clamp(22px, 3vw, 40px) 18px;
-  box-shadow: 0 3px 3px #7141240a, 0 12px 28px -10px #5b351c30;
-  transform: rotate(-2deg);
-  overflow-wrap: anywhere;
-}
-
-.wish-wall li:nth-child(even) .wish-note {
-  margin-left: auto;
-  transform: rotate(2deg);
-}
-
-.wish-note::before {
-  content: '';
-  width: 30%;
-  height: 26px;
-  position: absolute;
-  top: -13px;
-  left: 35%;
-  background: repeating-linear-gradient(45deg, var(--tape) 0 6px, transparent 6px 12px), var(--paper);
-  opacity: .78;
-  transform: rotate(-4deg);
-}
-
-.wish-note::after {
+.wish-band::after {
   content: '';
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background: url('../components/letter/paper-grain.svg');
   opacity: .1;
-  pointer-events: none;
+  mix-blend-mode: overlay;
 }
 
-.wish-note strong {
+.wish-wall button:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; }
+.wish-wall .collage-preview button:focus-visible { outline-color: var(--rose); }
+
+.wish-poster {
+  position: relative;
+  width: min(100%, 1480px);
+  margin: auto;
+  height: clamp(350px, 35vw, 534px);
   display: flex;
+  align-items: center;
+}
+
+.wish-wall h1 {
+  position: relative;
+  margin: 0 0 0 3%;
+  width: 57%;
+  transform: rotate(-4deg);
+}
+
+.wish-wall h1 img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: url('../components/landing/ornaments/wish-inks.svg#title');
+}
+
+.wish-portrait {
+  --fade-start: 21%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 56%;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--plum);
+  mask-image: linear-gradient(90deg, transparent var(--fade-start), black 44%, black 86%, transparent),
+              linear-gradient(0deg, black 78%, transparent);
+  mask-composite: intersect;
+}
+
+.wish-portrait img, .wish-portrait::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(1) contrast(1.18) brightness(1.08);
+}
+
+.wish-portrait::before {
+  content: '';
+  background: var(--rose) url('/10.jpg') center 20% / cover no-repeat;
+  background-blend-mode: luminosity;
+  transform: translateX(18%);
+  filter: contrast(1.1) brightness(1.15);
+  mask-image: linear-gradient(90deg, transparent 40%, black 58%);
+}
+
+.wish-portrait img {
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(90deg, black 61%, transparent 77%);
+}
+
+.wish-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#291a3544 .6px, transparent 1px) 0 0 / 3px 3px;
+  mask-image: radial-gradient(ellipse at 54% 31%, transparent 6%, black 45%);
+  mix-blend-mode: multiply;
+}
+
+.wish-band {
+  position: relative;
+  background: var(--plum);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 15px var(--margin);
+}
+
+.wish-band h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-transform: uppercase;
+  margin: 0;
+  color: inherit;
+  font: 900 clamp(18px, 1.7vw, 26px)/1.25 'Be Vietnam Pro', sans-serif;
+  letter-spacing: -.045em;
+}
+
+.wish-band h2 span, .wish-band svg { color: var(--rose); }
+.wish-band h2 span { font: 600 14px/1 monospace; letter-spacing: -.04em; }
+.wish-band svg { stroke-width: 2.6; }
+.wish-band .wish-wave { color: var(--rose); }
+
+.wish-wave {
+  flex: 1;
+  height: 24px;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='24'%3E%3Cpath d='M0 10L12 7L17 9L21 0L28 9L35 7L44 10L55 5L64 10L74 2L79 5L90 1L98 10L109 8L119 10L127 6L135 9L142 4L152 10V14L142 20L135 15L127 18L119 14L109 16L98 14L90 23L79 19L74 22L64 14L55 19L44 14L35 17L28 15L21 24L17 15L12 17L0 14Z'/%3E%3C/svg%3E") repeat-x center;
+}
+
+.wish-wall ol {
+  width: min(88%, 1140px);
+  margin: clamp(40px, 4.8vw, 78px) auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.wish-wall li { width: 48%; }
+.wish-wall li:nth-child(even) { margin-left: auto; }
+.wish-wall li + li { margin-top: -40px; }
+
+.wish-note {
+  padding: clamp(22px, 2vw, 30px);
+  background: #fff;
+  border: 2px solid var(--plum);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #ede7f1;
+  overflow-wrap: anywhere;
+}
+
+.wish-note h3 {
+  color: var(--berry);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
   gap: 6px;
-  color: #a74429;
-  font-size: 14px;
-  margin-bottom: 10px;
+  margin: 0 0 10px;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.3;
+  font-weight: 900;
+  letter-spacing: -.02em;
 }
 
-.wish-note:has(strong) { transform: none; }
-
+.wish-note:has(small) { background: var(--blush); box-shadow: 4px 4px 0 var(--rose); }
+.wish-note small { font-size: 12px; font-weight: 600; color: var(--plum); letter-spacing: 0; }
 .wish-note p {
-  color: #50362d;
+  color: var(--body-ink);
   white-space: pre-wrap;
-  font: 400 clamp(21px, 2vw, 25px)/1.4 'Patrick Hand', cursive;
+  font: 400 clamp(16px, 1.25vw, 18px)/1.6 'Be Vietnam Pro', sans-serif;
 }
 
-.wish-note footer {
-  display: flex;
-  gap: 10px;
+.wish-receive {
+  display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
-  text-align: right;
-  margin-top: 16px;
-}
-
-.wish-avatar {
-  flex: none;
-  width: 46px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  border: 2px solid white;
-  overflow: hidden;
-  transform: rotate(8deg);
-}
-
-.wish-home {
-  margin-top: 64px;
-  background: #814a32;
-  padding: 14px 24px;
-  border-radius: 40px;
+  gap: 32px;
+  padding: 15px 22px;
+  background: var(--berry);
   color: white;
+  font-size: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  cursor: pointer;
 }
 
-@media (max-width: 720px) {
-  .wish-wall { padding: 10px 0 44px; font-size: 13px; }
-  .wish-wall nav { width: 90%; }
-  .wish-wall header { margin-top: 28px; }
-  .wish-wall li + li { margin-top: 54px; }
-  .wish-note { width: 86%; padding: 28px 20px 16px; }
-  .wish-thread { width: 58%; left: 21%; top: calc(100% - 16px); height: 86px; }
+.wish-receive:is(:hover, :focus-visible) { background: var(--plum); }
+.wish-receive:is(:hover, :focus-visible) svg { color: var(--rose); }
+
+.wish-reply {
+  display: grid;
+  justify-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  padding: clamp(48px, 10svh, 110px) var(--margin) 5vw;
+  outline: none;
+  color: var(--berry);
+}
+
+.wish-reply h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 540px);
+  margin: 0;
+  color: inherit;
+  text-transform: uppercase;
+  font: 900 clamp(16px, 1.5vw, 22px)/1.3 'Be Vietnam Pro', sans-serif;
+  letter-spacing: -.02em;
+}
+
+.wish-reply h2 svg { width: 16px; }
+.wish-reply p {
+  max-width: 27ch;
+  text-wrap: balance;
+  color: var(--plum);
+  font: 900 clamp(24px, 3.7vw, 64px)/1.24 'Be Vietnam Pro', sans-serif;
+  letter-spacing: -.045em;
+}
+
+.wish-wall .collage-grid figcaption { text-align: left; color: var(--berry); }
+.wish-wall .collage-grid button { background: var(--blush); }
+.wish-wall .collage-preview[open] { background: rgb(24 15 32 / 96%); }
+.wish-wall .collage-preview button:hover { color: var(--rose); }
+
+@media (max-width: 800px) {
+  .wish-poster { height: 46vw; }
+  .wish-portrait { width: 62%; --fade-start: 30%; }
+  .wish-wall ol { width: 86%; }
+  .wish-wall li { width: min(85%, 480px); }
+  .wish-wall li + li { margin-top: 32px; }
+}
+
+@media (max-width: 600px) {
+  .wish-poster { height: 96vw; align-items: end; }
+  .wish-portrait { width: 100%; mask-image: linear-gradient(0deg, transparent 32%, black 56%, black 90%, transparent); }
+  .wish-portrait img { object-position: center 10%; }
+  .wish-portrait::before { background-position: center 10%; }
+  .wish-wall h1 { width: 90%; margin: 0 auto 5vw; }
+  .wish-band { gap: 12px; padding-block: 12px; }
+  .wish-band h2 { font-size: 16px; gap: 8px; }
+  .wish-band h2 span { font-size: 12px; }
+  .wish-band svg { width: 18px; height: 18px; }
+  .wish-wall ol { width: 90%; margin-block: 36px; }
+  .wish-wall li { width: 94%; }
+  .wish-note { padding: 18px; }
+  .wish-note p { font-size: 15px; }
 }

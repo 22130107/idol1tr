@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Keep the original halftone dots. Near-white JPEG noise becomes transparent. -->
+  <filter id="ink" color-interpolation-filters="sRGB">
+    <feColorMatrix values="0 0 0 0 0.10
+                           0 0 0 0 0.08
+                           0 0 0 0 0.12
+                          -0.22 -0.75 -0.08 1 0"/>
+  </filter>
+</svg>

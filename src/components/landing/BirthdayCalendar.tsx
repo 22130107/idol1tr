@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { RotateCcw } from 'lucide-react';
 import CalendarPaper from './CalendarPaper';
+import InkArrow from './ornaments/InkArrow';
 import chibi from './orange-birthday.webp';
 import './BirthdayCalendar.css';
 
@@ -35,7 +36,7 @@ export default function BirthdayCalendar() {
     <section className="birthday-calendar" id="birthday" lang="vi" aria-label="Lịch sinh nhật">
       <div className="birthday-collage">
         <div className="birthday-photo" aria-hidden="true">
-          <img src="/10.jpg" loading="lazy" alt="" />
+          <img src="/thumbs/10.webp" loading="lazy" alt="" />
           <span>Orange ♡</span>
         </div>
         <button
@@ -54,10 +55,8 @@ export default function BirthdayCalendar() {
           <CalendarPaper day={day} tearing={tearing} onFinish={finishTear} />
           {!birthday && (
             <span className="birthday-hint" aria-hidden="true">
-              Bấm để xé
-              <svg viewBox="0 0 110 60" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M105 4C85 46 53 35 73 20S80 60 5 47M20 35 4 47 23 57" />
-              </svg>
+              <span className="ink-label">Bấm để xé</span>
+              <InkArrow />
             </span>
           )}
         </button>

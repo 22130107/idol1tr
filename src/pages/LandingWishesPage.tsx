@@ -1,10 +1,12 @@
-import { useState } from 'react';
-import { Link, useLocation } from 'react-router';
-import { ArrowLeft, Heart, PencilLine } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
+import { ArrowDown, MailOpen, Star } from 'lucide-react';
+import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/600.css';
-import '@fontsource/patrick-hand';
+import '@fontsource/be-vietnam-pro/900.css';
 import { readWish, type BirthdayWish } from '../components/quiz/birthdayWish';
-import CatCard from '../components/quiz/CatCard';
+import PhotoCollage from '../components/landing/PhotoCollage';
+import title from '../components/landing/wishes-title.webp';
 import './LandingWishesPage.css';
 
 const examples: BirthdayWish[] = [
@@ -20,44 +22,78 @@ const examples: BirthdayWish[] = [
   { name: 'Tú', message: 'Đến năm 60 tuổi tụi mình vẫn hẹn nhau đi nghe Cam hát nha. Chúc mừng sinh nhật Orange!' },
 ];
 
+const messages = [
+  'Mong lần tới khi đèn sân khấu bật lên, bạn được đứng cạnh người từng nghe chung một bên tai nghe với mình.',
+  'Có những ngày chỉ cần nghe lại một bài hát cũ là thấy mình của năm ấy. Mong bạn vẫn thương người ấy thật nhiều.',
+  'Nếu có một bài hát khiến bạn nhớ đến ai đó, hôm nay thử gửi cho họ nghe nhé. Biết đâu họ cũng đang nhớ bạn.',
+  'Mong những điều dịu dàng bạn dành cho Orange cũng sẽ tìm đường về với bạn.',
+  'Ở đêm diễn tiếp theo, hãy cứ hát thật to dù có lỡ sai vài lời. Đó cũng là giọng hát làm nên đêm nhạc ấy.',
+];
+
 export default function LandingWishesPage() {
   const { state } = useLocation();
   const [mine] = useState<BirthdayWish | null>(() => state?.wish ?? readWish());
   const wishes = mine ? [mine, ...examples] : examples;
+  const [message, setMessage] = useState<string | null>(null);
+  const reply = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!reply.current) return;
+    reply.current.focus({ preventScroll: true });
+    reply.current.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'start',
+    });
+  }, [message]);
 
   return (
     <main className="wish-wall" lang="vi">
-      <nav aria-label="Điều hướng trang lời chúc">
-        <Link to="/landing#artist-profile"><ArrowLeft size={18} /> Về trang chính</Link>
-        <Link to="/landing/quiz/play"><PencilLine size={17} /> {mine ? 'Làm lại bài test' : 'Làm bài test'}</Link>
-      </nav>
-      <header>
-        <h1>Chúc mừng sinh nhật<span>Orange!</span></h1>
-        <svg viewBox="0 0 250 32" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
-          <path d="M4 23Q86-5 192 12Q155 9 101 24Q165 15 209 18M220 25Q197 5 211 5Q218 4 221 12Q229-3 236 5Q243 12 220 25Z" />
-        </svg>
+      <header className="wish-cover">
+        <div className="wish-poster">
+          <div className="wish-portrait" aria-hidden="true">
+            <img src="/10.jpg" alt="" />
+          </div>
+          <h1><img src={title} alt="Chúc mừng sinh nhật Orange!" width="1983" height="793" /></h1>
+        </div>
       </header>
-      <ol aria-label="Tường lời chúc">
+      <div className="wish-band">
+        <h2 id="wall-title"><Star fill="currentColor" aria-hidden="true" /> Tường lời chúc <span>({wishes.length})</span></h2>
+        <span className="wish-wave" aria-hidden="true" />
+        <ArrowDown aria-hidden="true" />
+      </div>
+      <ol aria-labelledby="wall-title">
         {wishes.map((wish, index) => (
           <li key={index}>
-            {index < wishes.length - 1 && (
-              <svg className="wish-thread" viewBox="0 0 180 130" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 5 C165 3 130 115 88 80 S110 19 123 76 Q132 125 180 124"
-                  fill="none" stroke="#edab87" strokeWidth="2" strokeDasharray="5 6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-              </svg>
-            )}
             <article className="wish-note">
-              {wish === mine && <strong><Heart size={15} fill="currentColor" />Lời chúc của bạn</strong>}
+              <h3>{wish.name || 'Ẩn danh'}{wish === mine && <small>Lời chúc của bạn</small>}</h3>
               <p>{wish.message}</p>
-              <footer>
-                <span>{wish.name || 'Ẩn danh'}</span>
-                <div className="wish-avatar"><CatCard index={wish.card ?? (index % examples.length)} /></div>
-              </footer>
             </article>
           </li>
         ))}
       </ol>
-      <Link className="wish-home" to="/landing#birthday">Xé lịch sinh nhật <Heart size={18} /></Link>
+      {message === null ? (
+        <button
+          className="wish-receive"
+          type="button"
+          onClick={() => setMessage(messages[Math.floor(Math.random() * messages.length)])}
+        >
+          Nhận thông điệp <MailOpen aria-hidden="true" />
+        </button>
+      ) : (
+        <>
+          <section className="wish-reply" ref={reply} tabIndex={-1} aria-labelledby="reply-title" aria-describedby="reply-text">
+            <h2 id="reply-title">
+              <span className="wish-wave" aria-hidden="true" />
+              <Star fill="currentColor" aria-hidden="true" /> Gửi bạn
+              <Star fill="currentColor" aria-hidden="true" />
+              <span className="wish-wave" aria-hidden="true" />
+            </h2>
+            <p id="reply-text">{message}</p>
+            <ArrowDown aria-hidden="true" />
+          </section>
+          <PhotoCollage />
+        </>
+      )}
     </main>
   );
 }

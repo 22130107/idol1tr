@@ -1,3 +1,4 @@
+import '../components/landing/ornaments/ink.css';
 import HeroSection from '../components/landing/HeroSection.tsx';
 import ArtistProfile from '../components/landing/ArtistProfile';
 import BirthdayCalendar from '../components/landing/BirthdayCalendar';

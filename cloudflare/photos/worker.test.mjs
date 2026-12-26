@@ -2,13 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from './worker.mjs';
 
-function fixture(keys) {
+function fixture(keys, prefix = '') {
   const cache = new Map();
   globalThis.caches = { default: {
     match: async req => cache.get(req.url)?.clone(),
     put: async (req, res) => cache.set(req.url, res),
   } };
   const PHOTOS = {
+    async head() { return { customMetadata: { prefix } }; },
     async list({ prefix, cursor = '0' }) {
       const all = keys.filter(key => key.startsWith(prefix));
       const start = Number(cursor);
@@ -23,6 +24,17 @@ function fixture(keys) {
     new Request('https://example.test' + path, { method }), { PHOTOS }, { waitUntil() {} },
   );
 }
+
+test('a switched album only serves the new prefix, never its internal path', async () => {
+  const prefix = '_albums/' + crypto.randomUUID() + '/';
+  const get = fixture(['home/old.jpg', prefix + 'home/full/new.webp'], prefix);
+  const { photos } = await (await get('/home')).json();
+  assert.deepEqual(photos.map(p => p.name), ['new']);
+  assert.equal((await get(photos[0].src)).status, 200);
+  assert.equal((await get('/home/old.jpg')).status, 404);
+  assert.equal((await get('/' + prefix + 'home/full/new.webp')).status, 404);
+  assert.equal((await get('/_sync/home.json')).status, 404);
+});
 
 test('pairs exported thumbnails, accepts direct uploads, and separates albums', async () => {
   const get = fixture([

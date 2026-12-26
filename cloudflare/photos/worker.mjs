@@ -23,13 +23,14 @@ function photoPath(object) {
   return '/' + object.key.split('/').map(encodeURIComponent).join('/') + '?v=' + encodeURIComponent(object.etag);
 }
 
-async function listPhotos(bucket, album, offset) {
+async function listPhotos(bucket, album, offset, prefix) {
   const originals = [];
   const thumbs = new Map();
   let cursor;
   do {
-    const result = await bucket.list({ prefix: album + '/', cursor, limit: 1000 });
-    for (const object of result.objects) {
+    const result = await bucket.list({ prefix: prefix + album + '/', cursor, limit: 1000 });
+    for (const item of result.objects) {
+      const object = { key: item.key.slice(prefix.length), etag: item.etag };
       const info = parseKey(object.key);
       if (!info || info.album !== album) continue;
       if (info.folder === 'thumb') thumbs.set(info.name, object);
@@ -72,10 +73,15 @@ export default {
     const cache = caches.default;
     let response = await cache.match(cacheKey);
     if (!response) {
+      // Only the Cron can choose the active storage prefix. Drive IDs stay private.
+      const album = isList ? key : file.album;
+      const state = await env.PHOTOS.head('_sync/' + album + '.json');
+      const prefix = state?.customMetadata?.prefix || '';
+      if (prefix && !/^_albums\/[\da-f-]{36}\/$/.test(prefix)) return error(503);
       if (isList) {
-        response = await listPhotos(env.PHOTOS, key, Number(page));
+        response = await listPhotos(env.PHOTOS, key, Number(page), prefix);
       } else {
-        const object = await env.PHOTOS.get(key);
+        const object = await env.PHOTOS.get(prefix + key);
         if (!object) return error(404);
         response = new Response(object.body, {
           headers: {

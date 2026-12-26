@@ -29,16 +29,32 @@
 }
 
 .wish-wall ol {
-  width: min(88%, 1140px);
+  display: grid;
+  grid-template-columns: repeat(100, minmax(0, 1fr));
+  align-items: start;
+  row-gap: clamp(22px, 2.5vw, 40px);
+  width: min(92%, 1320px);
   margin: clamp(40px, 4.8vw, 78px) auto;
   padding: 0;
   list-style: none;
   text-align: left;
 }
 
-.wish-wall li { width: 48%; }
-.wish-wall li:nth-child(even) { margin-left: auto; }
-.wish-wall li + li { margin-top: -40px; }
+.wish-wall li {
+  grid-row: var(--row);
+  grid-column: var(--column) / span var(--span);
+  margin-top: var(--offset);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wish-pending { opacity: 0; }
+  .wish-enter { animation: wish-appear .55s cubic-bezier(.2,.75,.24,1) backwards; }
+}
+
+@keyframes wish-appear {
+  from { opacity: 0; transform: translateY(20px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
 
 .wish-note {
   padding: clamp(22px, 2vw, 30px);
@@ -125,14 +141,16 @@
 .wish-wall .collage-preview button:hover { color: var(--rose); }
 
 @media (max-width: 800px) {
-  .wish-wall ol { width: 86%; }
-  .wish-wall li { width: min(85%, 480px); }
-  .wish-wall li + li { margin-top: 32px; }
+  .wish-wall ol { grid-template-columns: minmax(0, 1fr); }
+  .wish-wall li {
+    grid-area: auto;
+    width: 88%;
+    margin: 0 0 0 var(--mobile-offset);
+  }
 }
 
 @media (max-width: 600px) {
-  .wish-wall ol { width: 90%; margin-block: 36px; }
-  .wish-wall li { width: 94%; }
+  .wish-wall ol { margin-block: 36px; }
   .wish-note { padding: 18px; }
   .wish-note p { font-size: 15px; }
 }

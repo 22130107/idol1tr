@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { useLocation } from 'react-router';
 import { ArrowDown, MailOpen, Star } from 'lucide-react';
 import '@fontsource/be-vietnam-pro/400.css';
@@ -29,12 +29,73 @@ const messages = [
   'Ở đêm diễn tiếp theo, hãy cứ hát thật to dù có lỡ sai vài lời. Đó cũng là giọng hát làm nên đêm nhạc ấy.',
 ];
 
+function randomInt(min: number, max: number) {
+  return min + Math.floor(Math.random() * (max - min + 1));
+}
+
+// Give each note its own space. Grid rows grow with the longest message.
+function scatterNotes(count: number) {
+  const positions: CSSProperties[] = [];
+  let previousSingle = false;
+  for (let row = 1; positions.length < count; row++) {
+    const remaining = count - positions.length;
+    const pair = remaining >= 2 && (remaining === 2 || previousSingle || Math.random() < .65);
+    previousSingle = !pair;
+    // Scatter the pair as a group so the gap stays small even for narrow notes.
+    const leftWidth = pair ? randomInt(37, 45) : randomInt(42, 51);
+    const rightWidth = pair ? randomInt(37, 45) : 0;
+    const gap = pair ? randomInt(3, 10) : 0;
+    const start = randomInt(0, 100 - leftWidth - gap - rightWidth);
+    const rightFirst = Math.random() < .5;
+    for (let i = 0; i < (pair ? 2 : 1); i++) {
+      const right = pair && (i === 0) === rightFirst;
+      positions.push({
+        '--row': row,
+        '--column': start + 1 + (right ? leftWidth + gap : 0),
+        '--span': right ? rightWidth : leftWidth,
+        '--offset': i === 0 ? '0px' : `${randomInt(24, 84)}px`,
+        '--mobile-offset': `${randomInt(0, 12)}%`,
+      } as CSSProperties);
+    }
+  }
+  return positions;
+}
+
 export default function LandingWishesPage() {
   const { state } = useLocation();
   const [mine] = useState<BirthdayWish | null>(() => state?.wish ?? readWish());
   const wishes = mine ? [mine, ...examples] : examples;
+  const [positions] = useState(() => scatterNotes(wishes.length));
+  const list = useRef<HTMLOListElement>(null);
   const [message, setMessage] = useState<string | null>(null);
   const reply = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    if (!list.current || !('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const notes = list.current.querySelectorAll('li');
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting);
+      // Randomise each newly visible group without moving notes already on screen.
+      for (let i = 0; i < visible.length; i++) {
+        const next = randomInt(i, visible.length - 1);
+        [visible[i], visible[next]] = [visible[next], visible[i]];
+        const note = visible[i].target as HTMLElement;
+        observer.unobserve(note);
+        note.style.animationDelay = `${Math.min(i, 5) * 180}ms`;
+        note.classList.replace('wish-pending', 'wish-enter');
+      }
+    });
+    notes.forEach(note => {
+      note.classList.add('wish-pending');
+      observer.observe(note);
+    });
+    return () => {
+      observer.disconnect();
+      notes.forEach(note => note.classList.remove('wish-pending', 'wish-enter'));
+    };
+  }, []);
 
   useEffect(() => {
     if (!reply.current) return;
@@ -48,9 +109,9 @@ export default function LandingWishesPage() {
   return (
     <main className="wish-wall" lang="vi">
       <h1 id="wall-title" className="sr-only">Tường lời chúc</h1>
-      <ol aria-labelledby="wall-title">
+      <ol ref={list} aria-labelledby="wall-title">
         {wishes.map((wish, index) => (
-          <li key={index}>
+          <li key={index} style={positions[index]}>
             <article className="wish-note">
               <h2>{wish.name || 'Ẩn danh'}{wish === mine && <small>Lời chúc của bạn</small>}</h2>
               <p>{wish.message}</p>

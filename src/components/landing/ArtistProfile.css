@@ -1,39 +1,7 @@
-/* Keep the viewport as the sticky column's scroll container on this route. */
-html body:has(.artist-profile) {
-  overflow-x: clip;
-}
-
 .artist-profile {
   container-type: inline-size;
-  display: grid;
-  grid-template-columns: 73% 27%;
   padding-block: 3vw 7vw;
   color: #161616;
-}
-
-.profile-signature {
-  grid-area: 1 / 2;
-  align-self: start;
-  position: sticky;
-  top: 8vh;
-  text-align: center;
-  color: #080808;
-}
-
-.profile-signature .ink-label {
-  width: 100%;
-}
-
-.profile-signature .ink-arrow {
-  width: 7.6cqw;
-  margin: 2.1cqw auto;
-  transform: rotate(90deg);
-}
-
-.profile-signature img {
-  width: 18cqw;
-  height: auto;
-  margin: 0 auto;
 }
 
 .profile-sheet::before {
@@ -50,14 +18,11 @@ html body:has(.artist-profile) {
   filter: url('./ornaments/ink-alpha.svg#ink');
 }
 
-.profile-signature:is(:hover, :focus-visible) img {
-  scale: 1.04;
-}
-
 .profile-sheet {
   position: relative;
   isolation: isolate;
-  grid-area: 1 / 1;
+  width: 73%;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -149,10 +114,6 @@ html body:has(.artist-profile) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .profile-signature img {
-    transition: scale .25s;
-  }
-
   .profile-note, .profile-birthday {
     transition: scale .28s ease-out, box-shadow .28s ease-out;
   }
@@ -184,26 +145,11 @@ html body:has(.artist-profile) {
 @media (max-width: 820px) {
   .profile-sheet::before { display: none; }
   .artist-profile {
-    grid-template-columns: 1fr;
     padding-block: 6vw 12vw;
   }
 
-  .profile-signature {
-    position: relative;
-    grid-area: auto;
-    top: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 0 7cqw 6cqw;
-  }
-
-  .profile-signature .ink-label { width: 47cqw; }
-  .profile-signature .ink-arrow { width: 13cqw; margin: 0; transform: none; }
-  .profile-signature img { width: 26cqw; margin: 0; }
-
   .profile-sheet {
-    grid-area: auto;
+    width: 100%;
     gap: 7cqw;
   }
 

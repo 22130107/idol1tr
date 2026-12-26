@@ -206,7 +206,7 @@ function QuizPlay() {
 export default function CatQuizPage({ play = false }: { play?: boolean }) {
   return (
     <main lang="vi" className="meow-page">
-      <Link to="/landing#artist-profile" aria-label="Trở về trang giới thiệu Orange" className="meow-close"><X /></Link>
+      <Link to="/landing#quiz-link" aria-label="Trở về cuối trang chính" className="meow-close"><X /></Link>
       {play ? <QuizPlay /> : <QuizIntro />}
     </main>
   );

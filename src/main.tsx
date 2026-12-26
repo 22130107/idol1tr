@@ -32,7 +32,7 @@ requestAnimationFrame(raf);
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if ((pathname === '/' || pathname === '/landing') && (hash === '#artist-profile' || hash === '#birthday')) {
+    if ((pathname === '/' || pathname === '/landing') && (hash === '#artist-profile' || hash === '#birthday' || hash === '#quiz-link')) {
       // Let ScrollTrigger finish pinning the hero before measuring the target.
       let frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => {

@@ -3,7 +3,6 @@ import HeroSection from '../components/landing/HeroSection.tsx';
 import ArtistProfile from '../components/landing/ArtistProfile';
 import BirthdayCalendar from '../components/landing/BirthdayCalendar';
 import PhotoCollage from '../components/landing/PhotoCollage';
-import QuizLink from '../components/landing/QuizLink';
 import QuoteMarquee from '../components/landing/QuoteMarquee';
 import LetterSection from '../components/letter/LetterSection.tsx';
 import { landingLetter } from './landingLetter';
@@ -23,7 +22,6 @@ export default function LandingPage() {
       <PhotoCollage />
       <ArtistProfile />
       <BirthdayCalendar />
-      <QuizLink />
     </main>
   );
 }

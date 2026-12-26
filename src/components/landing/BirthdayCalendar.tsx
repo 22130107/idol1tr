@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { RotateCcw } from 'lucide-react';
 import CalendarPaper from './CalendarPaper';
+import QuizLink from './QuizLink';
 import InkArrow from './ornaments/InkArrow';
 import chibi from './orange-birthday.webp';
 import './BirthdayCalendar.css';
@@ -35,7 +36,7 @@ export default function BirthdayCalendar() {
   return (
     <section className="birthday-calendar" id="birthday" lang="vi" aria-label="Lịch sinh nhật">
       <div className="birthday-collage">
-        <div className="birthday-photo" aria-hidden="true">
+        <div className="birthday-photo" aria-hidden="true" hidden={birthday}>
           <img src="/thumbs/10.webp" loading="lazy" alt="" />
           <span>Orange ♡</span>
         </div>
@@ -74,6 +75,7 @@ export default function BirthdayCalendar() {
           Ngày {day} tháng 1{birthday && ". It's my birthday"}
         </span>
       </div>
+      <QuizLink />
     </section>
   );
 }

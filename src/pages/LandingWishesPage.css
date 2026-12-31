@@ -1,8 +1,8 @@
 .wish-wall {
-  --plum: #291a35;
-  --berry: #a52559;
-  --rose: #ff95bb;
-  --blush: #fff3f7;
+  --plum: #30154b;
+  --berry: #6036a0;
+  --lavender: #c5abff;
+  --lilac: #f2edff;
   --body-ink: #403747;
   --margin: max(5vw, (100% - 1320px) / 2);
   min-height: 100svh;
@@ -16,10 +16,10 @@
   text-align: center;
 }
 
-.wish-wall ::selection { background: var(--rose); color: var(--plum); }
+.wish-wall ::selection { background: var(--lavender); color: var(--plum); }
 
 .wish-wall button:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; }
-.wish-wall .collage-preview button:focus-visible { outline-color: var(--rose); }
+.wish-wall .collage-preview button:focus-visible { outline-color: var(--lavender); }
 
 .wish-wave {
   flex: 1;
@@ -84,7 +84,7 @@
   letter-spacing: -.02em;
 }
 
-.wish-note:has(small) { background: var(--blush); box-shadow: 4px 4px 0 var(--rose); }
+.wish-note:has(small) { background: var(--lilac); box-shadow: 4px 4px 0 var(--lavender); }
 .wish-note small { font-size: 12px; font-weight: 600; color: var(--plum); letter-spacing: 0; }
 .wish-note p {
   color: var(--body-ink);
@@ -107,7 +107,7 @@
 }
 
 .wish-receive:is(:hover, :focus-visible) { background: var(--plum); }
-.wish-receive:is(:hover, :focus-visible) svg { color: var(--rose); }
+.wish-receive:is(:hover, :focus-visible) svg { color: var(--lavender); }
 
 .wish-reply {
   display: grid;
@@ -143,9 +143,9 @@
 .wish-finale { min-height: 100vh; }
 
 .wish-wall .collage-grid figcaption { text-align: left; color: var(--berry); }
-.wish-wall .collage-grid button { background: var(--blush); }
+.wish-wall .collage-grid button { background: var(--lilac); }
 .wish-wall .collage-preview[open] { background: rgb(24 15 32 / 96%); }
-.wish-wall .collage-preview button:hover { color: var(--rose); }
+.wish-wall .collage-preview button:hover { color: var(--lavender); }
 
 @media (max-width: 800px) {
   .wish-wall ol { grid-template-columns: minmax(0, 1fr); }

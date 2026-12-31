@@ -164,25 +164,6 @@
   50% { transform: translateY(-1.6cqw) rotate(2deg); }
 }
 
-.birthday-surprise button {
-  position: absolute;
-  right: 102%;
-  top: 76%;
-  width: 49%;
-  pointer-events: auto;
-  justify-content: center;
-  display: inline-flex;
-  gap: .4em;
-  align-items: center;
-  padding: 10px;
-  font-size: max(18px, 4.6cqw);
-  cursor: pointer;
-}
-
-.birthday-surprise button:hover {
-  text-decoration: underline;
-}
-
 @media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
   .birthday-collage::before {
     top: -5%;
@@ -240,12 +221,5 @@
     top: 122%;
     left: 33%;
     rotate: -7deg;
-  }
-
-  .birthday-surprise button {
-    top: 157%;
-    left: 0;
-    right: auto;
-    width: 34%;
   }
 }

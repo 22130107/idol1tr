@@ -199,11 +199,11 @@
 .meow-page:has(.meow-result) {
   grid-template-columns: minmax(0, 1fr);
   padding: 48px 0 32px;
-  color: #371f33;
+  color: #30154b;
 }
 
 .meow-page:has(.meow-result) .meow-close {
-  background: #fbf1f4;
+  background: #f2edff;
 }
 
 .meow-result {
@@ -237,7 +237,7 @@
   background: white;
   padding: 5px;
   border-radius: 6px;
-  box-shadow: 0 4px 14px #40213030;
+  box-shadow: 0 4px 14px #30154b30;
 }
 
 .meow-gift svg { display: block; width: 100%; border-radius: 3px; }
@@ -246,30 +246,41 @@
   display: flex;
   gap: 24px;
   font-size: 15px;
-  color: #7a1930;
+  color: #6036a0;
 }
 
 .meow-result-tools button { min-height: 44px; }
 .meow-result-tools button:is(:hover, :focus-visible) { text-decoration: underline; }
 
 .meow-invitation {
+  --wish-accent: #6036a0;
+  position: relative;
+  isolation: isolate;
   container-type: inline-size;
   width: 100%;
   aspect-ratio: 3 / 4;
-  background: url('../components/quiz/pink-lace.webp') center / contain no-repeat;
-  box-shadow: 0 8px 28px #70253f1a;
+  box-shadow: 0 8px 28px #48257a24;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   font: 400 20px/1.25 'Crimson Pro', Georgia, serif;
   letter-spacing: 0;
-  color: #722e48;
+  color: #432666;
+}
+
+.meow-invitation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../components/quiz/pink-lace.webp') center / contain no-repeat;
+  filter: hue-rotate(-74deg) saturate(1.15);
 }
 
 .meow-invitation h2 {
   margin: 0 0 3cqw;
-  color: #a02852;
+  color: var(--wish-accent);
   font: italic 500 8.6cqw/1.05 'Crimson Pro', Georgia, serif;
   letter-spacing: -.025em;
 }
@@ -285,7 +296,7 @@
 }
 
 .meow-wish {
-  --rule: #d9a8b8;
+  --rule: #bba8db;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
@@ -300,7 +311,7 @@
 }
 
 .meow-wish :is(textarea, input) {
-  color: #71233b;
+  color: #452573;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -309,11 +320,11 @@
   text-align: center;
   font: italic 500 max(16px, 3.9cqw)/1.35 'Crimson Pro', Georgia, serif;
   outline: none;
-  caret-color: #aa214c;
+  caret-color: var(--wish-accent);
 }
 
 .meow-wish :is(textarea, input)::placeholder {
-  color: #774854;
+  color: #685380;
   opacity: 1;
 }
 
@@ -325,14 +336,14 @@
   resize: none;
   background: linear-gradient(transparent calc(100% - 1px), var(--rule) 0) 0 0 / 100% var(--line) local;
   scrollbar-width: thin;
-  scrollbar-color: #ecc1c9 transparent;
+  scrollbar-color: var(--rule) transparent;
   box-shadow: inset 0 -1px var(--rule);
 }
 
 .meow-wish span {
   justify-self: end;
   margin: .6cqw 0;
-  color: #90495c;
+  color: #68488a;
   font-size: max(12px, 2.9cqw);
   font-variant-numeric: tabular-nums;
 }
@@ -343,7 +354,7 @@
 }
 
 .meow-wish :is(textarea, input):focus {
-  box-shadow: inset 0 -2px #b34465;
+  box-shadow: inset 0 -2px var(--wish-accent);
 }
 
 .meow-wish .meow-action {
@@ -351,18 +362,18 @@
   margin-top: 5cqw;
   padding: 1.1cqw 3cqw;
   font-size: max(16px, 4cqw);
-  background: #a02852;
+  background: var(--wish-accent);
   border: 1px solid transparent;
 }
 
 .meow-wish .meow-action:is(:hover, :focus-visible) {
-  background: #78193b;
+  background: #452373;
 }
 
 .meow-wish .meow-action:disabled {
-  background: #fbebef;
-  border-color: #dfafbd;
-  color: #843450;
+  background: #f2edff;
+  border-color: var(--rule);
+  color: #64418c;
   cursor: not-allowed;
 }
 

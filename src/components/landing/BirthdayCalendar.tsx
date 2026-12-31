@@ -1,6 +1,5 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import confetti from 'canvas-confetti';
-import { RotateCcw } from 'lucide-react';
 import CalendarPaper from './CalendarPaper';
 import QuizLink from './QuizLink';
 import InkArrow from './ornaments/InkArrow';
@@ -24,7 +23,6 @@ function celebrate() {
 }
 
 export default function BirthdayCalendar() {
-  const stack = useRef<HTMLButtonElement>(null);
   const [day, setDay] = useState(3);
   const [tearing, setTearing] = useState(false);
   const birthday = day === 5;
@@ -43,7 +41,6 @@ export default function BirthdayCalendar() {
           <span>Orange ♡</span>
         </div>
         <button
-          ref={stack}
           className="birthday-stack"
           type="button"
           aria-label={birthday ? 'Ngày 5 tháng 1, bắn lại pháo giấy' : `Ngày ${day} tháng 1, bấm để xé lịch`}
@@ -68,12 +65,6 @@ export default function BirthdayCalendar() {
           <img className="chibi-cat" src={chibiCat} alt="Chibi đội mũ lưỡi trai ôm mèo" />
           <img className="chibi-party" src={chibiParty} alt="Chibi tóc vàng đội mũ tiệc tím" />
           <img className="chibi-cake" src={chibiCake} alt="Chibi đội vương miện cầm bánh sinh nhật" />
-          <button type="button" onClick={() => {
-            setDay(3);
-            stack.current?.focus({ preventScroll: true });
-          }}>
-            <RotateCcw size={16} /> Xé lại
-          </button>
         </div>
         <span className="sr-only" role="status">
           Ngày {day} tháng 1{birthday && ". It's my birthday"}

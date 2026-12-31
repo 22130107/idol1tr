@@ -4,7 +4,9 @@ import { RotateCcw } from 'lucide-react';
 import CalendarPaper from './CalendarPaper';
 import QuizLink from './QuizLink';
 import InkArrow from './ornaments/InkArrow';
-import chibi from './orange-birthday.webp';
+import chibiCake from './chibi-cake.webp';
+import chibiCat from './chibi-cat.webp';
+import chibiParty from './chibi-party.webp';
 import './BirthdayCalendar.css';
 
 function celebrate() {
@@ -63,7 +65,9 @@ export default function BirthdayCalendar() {
         </button>
         <div className="birthday-surprise" hidden={!birthday}>
           <span lang="en">It's my birthday</span>
-          <img src={chibi} alt="Chibi Orange đội mũ tiệc và cầm bánh sinh nhật" />
+          <img className="chibi-cat" src={chibiCat} alt="Chibi đội mũ lưỡi trai ôm mèo" />
+          <img className="chibi-party" src={chibiParty} alt="Chibi tóc vàng đội mũ tiệc tím" />
+          <img className="chibi-cake" src={chibiCake} alt="Chibi đội vương miện cầm bánh sinh nhật" />
           <button type="button" onClick={() => {
             setDay(3);
             stack.current?.focus({ preventScroll: true });

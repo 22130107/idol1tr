@@ -2,47 +2,24 @@ import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { watchHeroPlayback } from './heroPlayback';
+import signaturePhoto from './hero-signature.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ORANGE_SIGNATURE_SVG = `
-<svg viewBox="0 0 1020 300" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <mask id="signature-mask">
-      <path
-        id="mask-path"
-        d="M220,160 L850,160"
-        fill="none"
-        stroke="white"
-        stroke-width="400"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-    </mask>
-  </defs>
-  <text
-    x="58.5%"
-    y="48%"
-    text-anchor="middle"
-    dominant-baseline="middle"
-    font-family="'Yellowtail', cursive"
-    font-size="240"
-    fill="rgb(26,187,240)"
-    stroke="rgb(26,187,240)"
-    stroke-width="0"
-    mask="url(#signature-mask)"
-  >
-    orange
-  </text>
-</svg>
-`;
+// The photo supplies the ink. These paths follow the pen in the original JPG's coordinates.
+const signatureStrokes = [
+  'M398 909 C387 912 388 936 414 931 Q450 922 476 896 C515 860 534 839 530 801 C527 776 486 807 450 865 Q423 941 401 1041 C391 1070 361 1139 351 1129 C339 1113 362 1077 400 1041 L473 981 C499 960 526 902 498 919 Q466 936 457 978 C455 997 469 1003 497 986 Q521 971 537 916 C510 1006 536 995 555 965 C570 944 575 915 584 914 C592 913 581 976 601 955',
+  'M645 852 C628 849 629 886 616 919 Q606 954 607 970 C632 956 641 927 658 946 C670 969 676 974 694 959 C728 934 731 915 711 917 C702 918 684 941 683 949 C682 962 694 977 709 970 Q746 957 756 923 C726 969 750 984 786 969 C815 957 833 920 815 923 Q785 938 785 977 C790 995 822 966 834 931',
+  'M834 931 Q831 959 836 977 L801 953 L850 947 Q841 961 823 972',
+  'M546 751 C536 741 536 709 547 725 Q555 738 561 730 C591 703 584 727 574 741 Q559 764 544 757',
+];
 
 export default function HeroSection({ expandOnScroll = false }: { expandOnScroll?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mediaFrameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
-  const signatureRef = useRef<HTMLDivElement>(null);
+  const signatureRef = useRef<SVGSVGElement>(null);
 
   useLayoutEffect(() => {
     let cleanup = () => {};
@@ -82,9 +59,11 @@ export default function HeroSection({ expandOnScroll = false }: { expandOnScroll
           },
         });
 
-        // The closing video grows from the same size that the opening video ends at.
+        // Leave room for the lettering above and below the portrait frame.
+        const portrait = window.matchMedia('(orientation: portrait)');
         tl.to(media, {
-          scale: expandOnScroll ? 1 : 0.35,
+          scale: expandOnScroll ? 1 : () => portrait.matches ? 0.27 : 0.35,
+          yPercent: () => !expandOnScroll && portrait.matches ? -46 : -50,
           borderRadius: expandOnScroll ? 0 : '28px',
           duration: 0.6,
           ease: expandOnScroll ? 'sine.inOut' : 'power2.out',
@@ -96,69 +75,10 @@ export default function HeroSection({ expandOnScroll = false }: { expandOnScroll
         }
 
         const image = imageRef.current;
-        const signature = signatureRef.current;
-        const signatureSvg = signature.querySelector('svg');
-        const signatureElements = Array.from(signature.querySelectorAll('path, text')) as (SVGPathElement | SVGTextElement)[];
-        const maskPath = signature.querySelector('#mask-path') as SVGPathElement | null;
+        const strokes = Array.from(signatureRef.current.querySelectorAll('path'));
         const refreshTrigger = () => ScrollTrigger.refresh();
-        const signatureColor = 'rgb(26,187,240)'; // Xanh dương phát sáng
-        const orderedSignatureElements = maskPath ? [maskPath] : [...signatureElements].sort((a, b) => {
-          const boxA = (a as SVGGraphicsElement).getBBox();
-          const boxB = (b as SVGGraphicsElement).getBBox();
-          if (boxA.x !== boxB.x) return boxA.x - boxB.x;
-          return boxA.y - boxB.y;
-        });
 
         gsap.set(image, { opacity: 0 });
-        gsap.set(signature, { opacity: 1, y: 10, transformOrigin: 'center center' });
-
-        if (signatureSvg) {
-          signatureSvg.setAttribute('width', '100%');
-          signatureSvg.setAttribute('height', '100%');
-          signatureSvg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-          signatureSvg.style.overflow = 'visible';
-          signatureSvg.style.display = 'block';
-        }
-
-        signature.style.filter = 'none';
-        const elementLengths = orderedSignatureElements.map((el) => {
-          if (el instanceof SVGPathElement) {
-            const length = el.getTotalLength();
-            // If it's the mask path, we don't want the vector-effect or visibility properties of a normal signature path
-            if (el.id === 'mask-path') {
-              gsap.set(el, {
-                strokeDasharray: length,
-                strokeDashoffset: length,
-              });
-              return length;
-            }
-
-            el.setAttribute('vector-effect', 'non-scaling-stroke');
-            gsap.set(el, {
-              fill: 'none',
-              fillOpacity: 0,
-              stroke: signatureColor,
-              strokeOpacity: 0,
-              strokeWidth: 3.2,
-              strokeLinecap: 'round',
-              strokeLinejoin: 'round',
-              strokeDasharray: length,
-              strokeDashoffset: length,
-              opacity: 1,
-            });
-            return length;
-          } else {
-            // Text element should be visible (but it's masked)
-            gsap.set(el, {
-              fill: signatureColor,
-              stroke: signatureColor,
-              opacity: 1,
-              strokeOpacity: 1,
-            });
-            return 500;
-          }
-        });
-        const totalElementsLength = elementLengths.reduce((sum, len) => sum + len, 0);
 
         // 60 -> 80%: cross-fade to hero image, still in hero.
         tl.to(video, {
@@ -171,42 +91,17 @@ export default function HeroSection({ expandOnScroll = false }: { expandOnScroll
           duration: 0.2,
         }, 0.6);
 
-        // 62 -> 100%: hand-write signature progressively.
-        const writeStart = 0.62;
-        const writeDuration = 0.26;
-
-        tl.to(signature, {
-          y: 0,
-          duration: 0.05,
-          ease: 'none',
-        }, writeStart);
-
-        if (orderedSignatureElements.length) {
-          let currentStart = writeStart;
-          orderedSignatureElements.forEach((el, index) => {
-            const segDuration = totalElementsLength > 0
-              ? writeDuration * (elementLengths[index] / totalElementsLength)
-              : writeDuration / orderedSignatureElements.length;
-
-            if (el instanceof SVGPathElement) {
-              tl.to(el, {
-                strokeDashoffset: 0,
-                strokeOpacity: 1,
-                duration: segDuration,
-                ease: 'none',
-              }, currentStart);
-            } else {
-              tl.to(el, {
-                strokeOpacity: 1,
-                fillOpacity: 1, // Solid fill
-                duration: segDuration,
-                ease: 'power2.inOut',
-              }, currentStart);
-            }
-
-            currentStart += segDuration;
-          });
-        }
+        // Draw the name, star and heart in order, with a constant pen speed.
+        const lengths = strokes.map(path => path.getTotalLength());
+        const totalLength = lengths.reduce((sum, length) => sum + length, 0);
+        let start = 0.62;
+        strokes.forEach((path, index) => {
+          const duration = 0.23 * lengths[index] / totalLength;
+          tl.to(path, { attr: { 'stroke-dashoffset': 0 }, duration }, start);
+          start += duration;
+        });
+        // Keep the final heart visible before the section unpins.
+        tl.to({}, { duration: 0.05 });
 
         video.addEventListener('loadedmetadata', refreshTrigger);
         image.addEventListener('load', refreshTrigger);
@@ -261,17 +156,26 @@ export default function HeroSection({ expandOnScroll = false }: { expandOnScroll
           </div>
         </div>
 
-        {/* Signature writing overlay - outside media frame so it can cross over text */}
         {!expandOnScroll && (
-          <div className="absolute inset-0 z-50 pointer-events-none overflow-visible">
-            <div className="absolute left-[46%] top-[66%] w-[78vw] max-w-[980px] -translate-x-1/2 -translate-y-1/2 -rotate-[14deg]">
-              <div
-                ref={signatureRef}
-                className="w-full opacity-0"
-                dangerouslySetInnerHTML={{ __html: ORANGE_SIGNATURE_SVG }}
-              />
-            </div>
-          </div>
+          <svg
+            ref={signatureRef}
+            viewBox="335 705 530 438"
+            role="img"
+            aria-label="Chữ ký"
+            className="absolute z-50 pointer-events-none left-1/2 top-[68%] -translate-x-1/2 -translate-y-1/2 -rotate-[8deg] w-[min(36vw,42vh)] portrait:left-[68.5%] portrait:top-[66%] portrait:w-[min(49vw,31vh)]"
+            style={{ filter: 'drop-shadow(0 0 0.75px white) drop-shadow(0 0 1.5px white)' }}
+          >
+            <defs>
+              <mask id="hero-signature-ink" maskUnits="userSpaceOnUse" x="335" y="705" width="530" height="438">
+                <image href={signaturePhoto} width="1200" height="1854" style={{ filter: 'invert(1)' }} />
+              </mask>
+            </defs>
+            <g mask="url(#hero-signature-ink)" fill="none" stroke="black" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round">
+              {signatureStrokes.map(stroke => (
+                <path key={stroke} d={stroke} pathLength="1" strokeDasharray="1 2" strokeDashoffset="1.1" />
+              ))}
+            </g>
+          </svg>
         )}
       </div>
     </div>

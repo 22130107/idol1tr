@@ -10,6 +10,7 @@
 .quote-row {
   overflow: hidden;
   color: #292929;
+  background: white;
   border-block: 1px solid #dadada;
   padding-block: clamp(17px, 1.4vw, 27px);
 }

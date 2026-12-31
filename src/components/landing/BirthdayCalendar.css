@@ -107,14 +107,17 @@
 
 .birthday-surprise {
   position: absolute;
-  top: 7%;
-  right: 102%;
-  width: 44%;
+  inset: 0 0 auto;
+  aspect-ratio: 1;
+  pointer-events: none;
   text-align: center;
 }
 
 .birthday-surprise span {
-  display: block;
+  position: absolute;
+  right: 102%;
+  width: 49%;
+  top: 10%;
   font-size: 7cqw;
   line-height: 1.1;
   transform: rotate(-7deg);
@@ -122,12 +125,52 @@
 }
 
 .birthday-surprise img {
-  width: 82%;
-  margin: 5cqw auto 0;
+  position: absolute;
   filter: drop-shadow(0 5px 5px #582d201c);
 }
 
+.birthday-surprise .chibi-cat {
+  width: 28%;
+  left: 107%;
+  top: 3%;
+  rotate: 8deg;
+  --float-duration: 3.6s;
+}
+
+.birthday-surprise .chibi-party {
+  width: 23%;
+  left: -4%;
+  top: -14%;
+  rotate: -12deg;
+  --float-duration: 2.7s;
+}
+
+.birthday-surprise .chibi-cake {
+  width: 33%;
+  right: 110%;
+  top: 24%;
+  rotate: -4deg;
+  --float-duration: 4.2s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .birthday-surprise img {
+    animation: chibi-float var(--float-duration) ease-in-out infinite;
+  }
+}
+
+@keyframes chibi-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-1.6cqw) rotate(2deg); }
+}
+
 .birthday-surprise button {
+  position: absolute;
+  right: 102%;
+  top: 76%;
+  width: 49%;
+  pointer-events: auto;
+  justify-content: center;
   display: inline-flex;
   gap: .4em;
   align-items: center;
@@ -174,31 +217,35 @@
     bottom: 8svh;
   }
 
-  .birthday-surprise {
-    top: 104cqw;
-    left: 0;
-    right: auto;
-    width: 100%;
-    padding-left: 46%;
-  }
-
   .birthday-surprise span {
+    top: 105%;
+    right: 0;
+    width: 56%;
     font-size: 8cqw;
   }
 
-  .birthday-surprise img {
-    position: absolute;
-    top: 0;
+  .birthday-surprise .chibi-party {
+    left: 80%;
+    top: -12%;
+    rotate: 9deg;
+  }
+
+  .birthday-surprise .chibi-cake {
+    top: 103%;
     left: 0;
-    margin: 0;
-    width: 38%;
+    right: auto;
+  }
+
+  .birthday-surprise .chibi-cat {
+    top: 122%;
+    left: 33%;
+    rotate: -7deg;
   }
 
   .birthday-surprise button {
-    position: absolute;
-    top: 58cqw;
+    top: 157%;
     left: 0;
-    width: 38%;
-    justify-content: center;
+    right: auto;
+    width: 34%;
   }
 }

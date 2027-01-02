@@ -15,6 +15,7 @@ const signatureStrokes = [
 ];
 
 export default function HeroSection({ expandOnScroll = false }: { expandOnScroll?: boolean }) {
+  const videoBase = expandOnScroll ? '/hero-video' : '/hero-opening';
   const containerRef = useRef<HTMLDivElement>(null);
   const mediaFrameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -140,8 +141,15 @@ export default function HeroSection({ expandOnScroll = false }: { expandOnScroll
               preload="metadata"
               className="absolute inset-0 w-full h-full object-cover z-20 pointer-events-none"
             >
-              <source src="/hero-video-mobile.mp4" media="(max-width: 768px), (max-height: 540px)" type="video/mp4" />
-              <source src="/hero-video.mp4" type="video/mp4" />
+              <source src={`${videoBase}-mobile.mp4`} media="(max-width: 768px), (max-height: 540px)" type="video/mp4" />
+              {!expandOnScroll && (
+                <source
+                  src="/hero-opening-4k.mp4"
+                  media="(min-width: 3200px), (min-width: 2400px) and (min-resolution: 1.5dppx), (min-width: 1600px) and (min-resolution: 2dppx)"
+                  type='video/mp4; codecs="avc1.640034"'
+                />
+              )}
+              <source src={`${videoBase}.mp4`} type="video/mp4" />
             </video>
 
             {/* Hero image appears before leaving hero section */}
@@ -162,8 +170,10 @@ export default function HeroSection({ expandOnScroll = false }: { expandOnScroll
             viewBox="335 705 530 438"
             role="img"
             aria-label="Chữ ký"
-            className="absolute z-50 pointer-events-none left-1/2 top-[68%] -translate-x-1/2 -translate-y-1/2 -rotate-[8deg] w-[min(36vw,42vh)] portrait:left-[68.5%] portrait:top-[66%] portrait:w-[min(49vw,31vh)]"
-            style={{ filter: 'drop-shadow(0 0 0.75px white) drop-shadow(0 0 1.5px white)' }}
+            className="absolute z-50 pointer-events-none left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-[8deg]
+              top-[68%] w-[min(36vw,42vh)] portrait:top-[63%] portrait:w-[min(31vw,17vh)]
+              [filter:drop-shadow(0_0_0.75px_white)_drop-shadow(0_0_1.5px_white)]
+              portrait:[filter:drop-shadow(0_0_0.6px_white)_drop-shadow(0_0_0.8px_white)_drop-shadow(0_0_1.5px_white)]"
           >
             <defs>
               <mask id="hero-signature-ink" maskUnits="userSpaceOnUse" x="335" y="705" width="530" height="438">

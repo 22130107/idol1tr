@@ -1,5 +1,6 @@
 import { useState, useLayoutEffect, useRef } from 'react';
 import { FlipCard } from './FlipCard';
+import signaturePhoto from '../landing/hero-signature.jpg';
 import '@fontsource/crimson-pro/400.css';
 import '@fontsource/crimson-pro/500-italic.css';
 import './Stationery.css';
@@ -37,7 +38,9 @@ function LetterContent({ greeting, body, signature, minHeight, onHeight }: Lette
       </div>
       <p className="letter-greeting">{greeting}</p>
       {body.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-      <p className="letter-signature">{signature}</p>
+      <svg className="letter-signature" viewBox="335 705 530 438" role="img" aria-label={`Chữ ký của ${signature}`}>
+        <image href={signaturePhoto} width="1200" height="1854" />
+      </svg>
     </div>
   );
 }
